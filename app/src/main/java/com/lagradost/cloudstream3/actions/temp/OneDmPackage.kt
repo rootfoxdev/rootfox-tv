@@ -9,6 +9,7 @@ import com.lagradost.cloudstream3.ErrorLoadingException
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.USER_AGENT
 import com.lagradost.cloudstream3.actions.VideoClickAction
+import com.lagradost.cloudstream3.isEpisodeBased
 import com.lagradost.cloudstream3.ui.result.LinkLoadingResult
 import com.lagradost.cloudstream3.ui.result.ResultEpisode
 import com.lagradost.cloudstream3.utils.AppContextUtils.isAppInstalled
@@ -47,7 +48,7 @@ object OneDmPackage : VideoClickAction() {
         context != null && isInstalled(context)
 
     fun fileName(context: Context, title: String?, video: ResultEpisode): String {
-        val isMovie = video.tvType.let { !it.isEpisodeBased() }
+        val isMovie = !video.tvType.isEpisodeBased()
         val episode = if (isMovie) null else DownloadFileManagement.getFileName(
             context, video.name, video.episode, video.season
         )
