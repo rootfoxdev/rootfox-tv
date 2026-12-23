@@ -38,6 +38,8 @@ def alive(step):
         sys.exit(f"app is not running after: {step}")
 
 adb("logcat", "-c")
+# Android's own full screen tip takes the first key press
+adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
 adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
 print(adb("shell", "am", "start", "-W", "-n", START))
 time.sleep(12); shot("01_first_start"); alive("start")
@@ -100,6 +102,9 @@ for text in ("Test One", "Test Two", "Morning test card", "Evening test card", "
 tap("Add to favourites"); tap("Favourites"); shot("10f_live_favourites")
 need("favourite", "Test One" in texts() and "Test Two" not in texts()); tap("All")
 tap("Test One", wait=0); need("the first channel does not play", wait_served(".ts", 3)); time.sleep(5); shot("10g_live_one"); alive("channel one")
+if "tv" in sys.argv[1]: key(23, 1)
+else: adb("shell", "input", "tap", "1200", "300"); time.sleep(1)
+shot("10g_live_one_controls"); time.sleep(5)
 mark = len(served.read_text())
 key(166); need("channel up does not work", wait_served("GET /two", 1, mark)); time.sleep(6); shot("10h_live_two"); alive("channel two")
 mark = len(served.read_text())
@@ -109,6 +114,15 @@ if "Test Two" not in texts(): key(4, 3)
 shot("10j_live_back"); need("back does not return to the channels", "Test Two" in texts())
 tap("Recent"); shot("10k_live_recent"); need("recent", "Test Three" not in texts() and "Test Two" in texts()); tap("All")
 tap("Test Three", wait=12); shot("10l_live_broken"); alive("broken channel"); key(4, 3)
+if "tv" in sys.argv[1]:
+    # Only with the remote: side bar, Live TV, first channel
+    tap("Home", wait=3)
+    for _ in range(4): key(21, .5)
+    for _ in range(6): key(19, .5)
+    shot("11a_remote_rail"); key(20); key(20); key(23, 4); shot("11b_remote_live")
+    key(22, 1); shot("11c_remote_right"); key(20, 1); shot("11d_remote_down"); key(20, 1); shot("11e_remote_down2")
+    mark = len(served.read_text()); key(23, 8); shot("11f_remote_play"); print("remote:", served.read_text()[mark:][:300])
+    key(4, 3)
 
 adb("shell", "input", "keyevent", "3"); time.sleep(2); shot("09_launcher")
 crash = adb("logcat", "-d", "-b", "crash")
