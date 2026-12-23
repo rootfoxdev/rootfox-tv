@@ -8,7 +8,6 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.BaseDataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
-import androidx.media3.datasource.TransferListener
 import java.io.IOException
 
 /** Uses the normal player network code for https, and [PlainHttp] for http */
@@ -41,7 +40,11 @@ class LiveDataSource private constructor(
         repeat(MAX_REDIRECTS) {
             if (!uri.scheme.equals("http", ignoreCase = true)) {
                 usesSecure = true
-                return secure.open(dataSpec.withUri(uri))
+                transferInitializing(dataSpec)
+                return secure.open(dataSpec.withUri(uri)).also {
+                    opened = true
+                    transferStarted(dataSpec)
+                }
             }
 
             val response = try {
@@ -109,7 +112,9 @@ class LiveDataSource private constructor(
     }
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
-        if (usesSecure) return secure.read(buffer, offset, length)
+        if (usesSecure) return secure.read(buffer, offset, length).also {
+            if (it > 0) bytesTransferred(it)
+        }
         if (length == 0) return 0
         if (left == 0L) return C.RESULT_END_OF_INPUT
         val wanted = if (left == C.LENGTH_UNSET.toLong()) length else minOf(length.toLong(), left).toInt()
@@ -145,11 +150,6 @@ class LiveDataSource private constructor(
 
     override fun getResponseHeaders(): Map<String, List<String>> =
         if (usesSecure) secure.responseHeaders else plain?.headers ?: emptyMap()
-
-    override fun addTransferListener(transferListener: TransferListener) {
-        super.addTransferListener(transferListener)
-        secure.addTransferListener(transferListener)
-    }
 
     override fun setRequestProperty(name: String, value: String) {
         properties[name] = value
