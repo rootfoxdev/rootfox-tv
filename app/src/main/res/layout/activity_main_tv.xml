@@ -53,6 +53,15 @@
             app:menu="@menu/bottom_nav_menu"
             app:menuGravity="center">
 
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="6dp"
+                android:focusable="false"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_launcher_foreground" />
+
             <include layout="@layout/rail_footer" />
 
         </com.google.android.material.navigationrail.NavigationRailView>

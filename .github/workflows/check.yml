@@ -46,6 +46,8 @@ jobs:
         include:
           - { name: phone, target: default, arch: x86_64, profile: pixel_6, api: 34 }
           - { name: tv, target: android-tv, arch: x86, profile: tv_1080p, api: 34 }
+          - { name: phone2, target: default, arch: x86_64, profile: pixel_6, api: 34 }
+          - { name: tv2, target: android-tv, arch: x86, profile: tv_1080p, api: 34 }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/download-artifact@v7
@@ -74,11 +76,15 @@ jobs:
           script: |
             adb install apk/*.apk
             mkdir -p results/${{ matrix.name }}
+            (adb logcat -v time > results/${{ matrix.name }}/live.txt 2>&1 &)
+            (while sleep 3; do date +%T; free -m | sed -n 2p; timeout 5 adb shell "cat /proc/meminfo | head -3; dumpsys meminfo dev.rootfox.tv | grep 'TOTAL PSS'"; pgrep -af qemu-system | cut -c1-60; done > results/${{ matrix.name }}/mem.txt 2>&1 &)
             bash -c 'set -o pipefail; python3 .github/scripts/smoke.py results/${{ matrix.name }} 2>&1 | tee results/${{ matrix.name }}/smoke.log'
             if [ "${{ matrix.name }}" = phone ]; then bash -c 'set -o pipefail; ./gradlew connectedStableDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.lagradost.cloudstream3.utils.DownloadOnDeviceTest 2>&1 | tee results/phone/device_test.log; adb logcat -d -s FOXTEST | tee results/phone/device_test.txt; exit ${PIPESTATUS[0]}'; fi
       - if: always()
         uses: actions/upload-artifact@v7
         with: { name: "results-${{ matrix.name }}", path: results }
+      - if: always()
+        run: sudo dmesg | tail -40; ls ~/.android 2>/dev/null; true
 
   publish-results:
     needs: [ build, smoke ]
