@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,8 +21,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -35,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +48,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -61,6 +73,9 @@ import coil3.compose.AsyncImage
 import com.lagradost.cloudstream3.CommonActivity.activity
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.ui.player.GeneratorPlayer
+import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
+import com.lagradost.cloudstream3.ui.settings.Globals.TV
+import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
 import com.lagradost.cloudstream3.ui.settings.SettingsFragmentScreen.launchSafe
 import com.lagradost.cloudstream3.utils.UIHelper.navigate
 import com.lagradost.cloudstream4.compose.ActionDialog
@@ -83,6 +98,11 @@ object LiveTvScreen : Screen {
 
         var showAdd by rememberSaveable { mutableStateOf(false) }
         var showPlaylists by rememberSaveable { mutableStateOf(false) }
+        val grid = rememberLazyGridState()
+        // Where the remote was, and if it has to go back there after the player
+        var focused by rememberSaveable { mutableStateOf(0) }
+        var returnFocus by rememberSaveable { mutableStateOf(false) }
+        val channelFocus = remember { FocusRequester() }
         // Played as soon as plain HTTP is allowed
         var waiting by remember { mutableStateOf<Int?>(null) }
 
@@ -92,13 +112,28 @@ object LiveTvScreen : Screen {
         }
 
         fun play(index: Int) {
+            focused = index
+            returnFocus = isLayout(TV or EMULATOR)
             activity?.navigate(
                 R.id.global_to_navigation_player,
                 GeneratorPlayer.newInstance(LiveTvGenerator(state.channels), index)
             )
         }
 
-        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .focusProperties {
+                    // From the side bar straight to the channels, and not to whatever is closest
+                    onEnter = {
+                        if (requestedFocusDirection == FocusDirection.Right && state.channels.isNotEmpty()) {
+                            channelFocus.requestFocus()
+                        }
+                    }
+                }
+                .focusGroup()
+        ) {
             TopBar(state, model, onAdd = { showAdd = true }, onPlaylists = { showPlaylists = true })
 
             when {
@@ -132,7 +167,13 @@ object LiveTvScreen : Screen {
                     button = null,
                     onClick = {}
                 )
-                else -> Channels(state, onFavourite = model::toggleFavourite) { index ->
+                else -> Channels(
+                    state, grid, focused, channelFocus,
+                    returnFocus = returnFocus,
+                    onReturned = { returnFocus = false },
+                    onFocus = { focused = it },
+                    onFavourite = model::toggleFavourite
+                ) { index ->
                     val channel = state.channels[index]
                     if (LiveTvRepository.isPlainHttp(channel.url) && !settings.live.plainHttp.get()) {
                         waiting = index
@@ -260,6 +301,12 @@ object LiveTvScreen : Screen {
     @Composable
     private fun Channels(
         state: LiveTvState,
+        grid: LazyGridState,
+        focused: Int,
+        channelFocus: FocusRequester,
+        returnFocus: Boolean,
+        onReturned: () -> Unit,
+        onFocus: (Int) -> Unit,
         onFavourite: (LiveChannel) -> Unit,
         onPlay: (Int) -> Unit
     ) {
@@ -270,7 +317,23 @@ object LiveTvScreen : Screen {
                 now = System.currentTimeMillis()
             }
         }
+        if (returnFocus) {
+            LaunchedEffect(Unit) {
+                if (grid.layoutInfo.visibleItemsInfo.none { it.index == focused }) grid.scrollToItem(focused)
+                delay(300)
+                runCatching { channelFocus.requestFocus() }
+                onReturned()
+            }
+        }
+        // The channel that gets the focus has to be on the screen
+        val target by remember(focused) {
+            derivedStateOf {
+                val visible = grid.layoutInfo.visibleItemsInfo
+                if (visible.isEmpty() || visible.any { it.index == focused }) focused else visible.first().index
+            }
+        }
         LazyVerticalGrid(
+            state = grid,
             columns = GridCells.Adaptive(300.dp),
             contentPadding = PaddingValues(12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -283,6 +346,16 @@ object LiveTvScreen : Screen {
                 }
                 ChannelRow(
                     channel, current, next, now,
+                    modifier = Modifier
+                        .then(if (index == target) Modifier.focusRequester(channelFocus) else Modifier)
+                        .onFocusChanged { if (it.isFocused) onFocus(index) },
+                    rowModifier = Modifier.onPreviewKeyEvent { event ->
+                        // Down on the last row would jump out of the list and into the side bar
+                        val items = grid.layoutInfo.visibleItemsInfo
+                        val last = items.lastOrNull()
+                        event.key == Key.DirectionDown && last?.index == state.channels.lastIndex &&
+                                items.firstOrNull { it.index == index }?.row == last.row
+                    },
                     favourite = channel.key in state.saved.favourites,
                     onFavourite = { onFavourite(channel) },
                     onClick = { onPlay(index) }
@@ -297,16 +370,19 @@ object LiveTvScreen : Screen {
         current: Programme?,
         next: Programme?,
         now: Long,
+        modifier: Modifier,
+        rowModifier: Modifier,
         favourite: Boolean,
         onFavourite: () -> Unit,
         onClick: () -> Unit
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = rowModifier) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .weight(1f)
                     .height(76.dp)
+                    .then(modifier)
                     .focusOutline()
                     .clip(RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainer)

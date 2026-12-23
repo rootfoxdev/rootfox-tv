@@ -134,6 +134,12 @@ if "tv" in sys.argv[1]:
     key(22, 1); shot("11c_remote_right")
     need("remote can't reach a channel", press_until(20, "Test One", 6)); shot("11d_remote_channel")
     mark = len(served.read_text()); key(23, 0); need("remote can't play", wait_served(".ts", 2, mark)); time.sleep(4); shot("11e_remote_play")
+    key(166, 6); key(4, 3)
+    if "Test Two" not in texts(): key(4, 3)
+    at = focused(); print("focus after the player:", at); shot("11f_remote_back"); need("focus is lost after the player", "Test One" in at)
+    for _ in range(5): key(20, .7)
+    at = focused(); print("focus at the end:", at); shot("11g_remote_end"); need("focus left the list", "Test Three" in at)
+    key(21, 1); at = focused(); print("focus left:", at); need("can't go back to the side bar", "navigation_" in at)
     key(4, 3)
 
 adb("shell", "input", "keyevent", "3"); time.sleep(2); shot("09_launcher")
