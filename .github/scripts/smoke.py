@@ -42,18 +42,24 @@ adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
 print(adb("shell", "am", "start", "-W", "-n", START))
 time.sleep(12); shot("01_first_start"); alive("start")
 if not tap("Close"): sys.exit("no welcome screen")
-shot("01b_after_close"); alive("close")
+time.sleep(6); shot("01b_after_close"); alive("close")
+# The test build has no real version number, so it always finds an update
+if any(n.get("text", "").startswith("New update") for n in nodes()): tap("Cancel")
+if any(n.get("text", "") == "Close" for n in nodes()): sys.exit("welcome screen came back")
 for i in range(8):
     if not tap("Next", "Done", "Skip setup", "Dismiss"): break
     shot(f"02_setup_{i}"); alive("setup")
-time.sleep(2); shot("03_home")
+time.sleep(4); shot("03_home")
+if not any(n.get("text") == "Add a source" for n in nodes()): sys.exit("Home does not say that there is no source")
 for name in ("search", "downloads", "library"):
     if TAPS: tap(name.capitalize())
     else: adb("shell", "am", "start", "-n", START, "-a", "android.intent.action.VIEW", "-d", f"rootfox:{name}")
     time.sleep(5); shot(f"04_{name}"); alive(name)
-if tap("Settings"):
+if not tap("Settings"): sys.exit("no settings tab")
+else:
     shot("05_settings"); alive("settings")
-    if tap("Rootfox TV"):
+    if not tap("Rootfox TV"): sys.exit("no Rootfox settings")
+    else:
         shot("06_rootfox_settings")
         adb("shell", "input", "swipe", "500", "900", "500", "200"); time.sleep(1); shot("06b_rootfox_settings_end")
         adb("shell", "input", "swipe", "500", "200", "500", "900"); time.sleep(1)
