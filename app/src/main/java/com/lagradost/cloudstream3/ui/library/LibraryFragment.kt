@@ -52,6 +52,7 @@ import com.lagradost.cloudstream3.utils.AppContextUtils.reduceDragSensitivity
 import com.lagradost.cloudstream3.utils.DataStoreHelper.currentAccount
 import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showBottomDialog
 import com.lagradost.cloudstream3.utils.UIHelper.fixSystemBarsPadding
+import com.lagradost.cloudstream3.utils.UIHelper.navigate
 import com.lagradost.cloudstream3.utils.UIHelper.getSpanCount
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -136,6 +137,10 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
     ) {
         binding.sortFab.setOnClickListener(sortChangeClickListener)
         binding.librarySort.setOnClickListener(sortChangeClickListener)
+        // Only in the phone layout, a TV has Downloads in the side bar
+        binding.root.findViewById<View?>(R.id.library_downloads)?.setOnClickListener {
+            activity.navigate(R.id.navigation_downloads)
+        }
 
         binding.libraryRoot.findViewById<TextView>(androidx.appcompat.R.id.search_src_text)
             ?.apply {

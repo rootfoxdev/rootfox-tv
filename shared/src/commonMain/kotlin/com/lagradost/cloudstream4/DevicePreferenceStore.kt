@@ -32,6 +32,12 @@ class AppSettings internal constructor(
     val updates = UpdatePreferences(preferences)
     val backup = BackupPreferences(preferences)
     val plugins = PluginPreferences(preferences)
+    val live = LivePreferences(preferences)
+}
+
+class LivePreferences(preferences: PreferenceStore) {
+    /** Lets Live TV, and nothing else, use links that are not encrypted */
+    val plainHttp = preferences.getBoolean("rootfox_live_http", false)
 }
 
 class PluginPreferences(preferences: PreferenceStore) {

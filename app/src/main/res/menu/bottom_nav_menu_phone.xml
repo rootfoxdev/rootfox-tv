@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Five is the most that fits, so Downloads is a button in the Library here -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+        <item
+            android:id="@+id/navigation_home"
+            android:icon="@drawable/home_icon_selector"
+            android:title="@string/title_home" />
+        <item
+            android:id="@+id/navigation_search"
+            android:icon="@drawable/search_icon"
+            android:title="@string/title_search" />
+        <item
+            android:id="@+id/navigation_live_tv"
+            android:icon="@drawable/fox_live_tv"
+            android:title="@string/live_tv" />
+        <item
+            android:id="@+id/navigation_library"
+            android:icon="@drawable/library_icon_selector"
+            android:title="@string/library" />
+        <item
+            android:id="@+id/navigation_settings"
+            android:icon="@drawable/settings_icon_selector"
+            android:title="@string/title_settings" />
+</menu>

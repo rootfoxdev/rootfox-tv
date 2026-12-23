@@ -39,7 +39,7 @@ jobs:
         run: |
           chmod +x gradlew .github/scripts/*.sh
           ./gradlew testStableDebugUnitTest --tests '*TurboDownloadTest*' assembleStableRelease
-          version="1.0.${{ github.run_number }}"
+          version="1.1.${{ github.run_number }}"
           mv app/build/outputs/apk/stable/release/*.apk "Rootfox-TV-$version.apk"
           .github/scripts/verify_apk.sh "Rootfox-TV-$version.apk"
           sha256sum "Rootfox-TV-$version.apk" > SHA256.txt
@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version="1.0.${{ github.run_number }}"
+          version="1.1.${{ github.run_number }}"
           { git log -1 --pretty=%B; echo; echo "SHA-256: $(cut -d' ' -f1 SHA256.txt)"; } > notes.md
           gh release create "v$version" "Rootfox-TV-$version.apk" --target "$GITHUB_SHA" --title "Rootfox TV $version" --notes-file notes.md
       - if: always()

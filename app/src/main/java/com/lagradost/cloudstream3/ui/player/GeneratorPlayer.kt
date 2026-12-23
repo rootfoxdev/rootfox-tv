@@ -77,6 +77,7 @@ import com.lagradost.cloudstream3.subtitles.AbstractSubtitleEntities
 import com.lagradost.cloudstream3.subtitles.AbstractSubtitleEntities.SubtitleSearch
 import com.lagradost.cloudstream3.syncproviders.AccountManager.Companion.subtitleProviders
 import com.lagradost.cloudstream3.ui.download.DownloadButtonSetup
+import com.lagradost.cloudstream3.ui.livetv.LiveChannel
 import com.lagradost.cloudstream3.ui.player.CS3IPlayer.Companion.preferredAudioTrackLanguage
 import com.lagradost.cloudstream3.ui.player.CustomDecoder.Companion.updateForcedEncoding
 import com.lagradost.cloudstream3.ui.player.PlayerSubtitleHelper.Companion.toSubtitleMimeType
@@ -318,6 +319,8 @@ class GeneratorPlayer : FullScreenPlayer() {
                             meta.headerName ?: meta.name
                         }
 
+                        is LiveChannel -> meta.name
+
                         else -> null
                     } ?: "Unknown"
                 }
@@ -360,6 +363,8 @@ class GeneratorPlayer : FullScreenPlayer() {
                             is ResultEpisode -> {
                                 meta.poster
                             }
+
+                            is LiveChannel -> meta.logo
 
                             else -> null
                         }
@@ -1766,6 +1771,18 @@ class GeneratorPlayer : FullScreenPlayer() {
         }
         lastRecordedPosition = position
 
+        if (currentMeta is LiveChannel) {
+            // There is always a next channel to go to, at any point of the stream
+            val hasNext = viewModel.hasNextEpisode() == true
+            if (isLayout(PHONE)) {
+                playerBinding?.playerSkipEpisode?.isVisible = hasNext
+            } else {
+                playerBinding?.playerGoForward?.isVisible = hasNext
+                playerBinding?.playerGoForwardRoot?.isVisible = hasNext
+            }
+            return
+        }
+
         // Don't save livestream data
         if ((currentMeta as? ResultEpisode)?.tvType?.isLiveStream() == true) return
 
@@ -1914,6 +1931,7 @@ class GeneratorPlayer : FullScreenPlayer() {
         return when (val meta = currentMeta) {
             is ResultEpisode -> meta.headerName
             is ExtractorUri -> meta.headerName
+            is LiveChannel -> meta.name
             else -> null
         }
     }
@@ -1940,6 +1958,11 @@ class GeneratorPlayer : FullScreenPlayer() {
                 episode = meta.episode
                 season = meta.season
                 tvType = meta.tvType
+            }
+
+            is LiveChannel -> {
+                headerName = meta.name
+                subName = meta.group
             }
         }
         context?.let { ctx ->

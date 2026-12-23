@@ -55,6 +55,18 @@
                 app:tint="?attr/textColor"
                 tools:visibility="visible" />
 
+            <ImageView
+                android:id="@+id/library_downloads"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginStart="6dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:contentDescription="@string/title_downloads"
+                android:padding="9dp"
+                android:src="@drawable/netflix_download"
+                app:tint="?attr/textColor" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="40dp"

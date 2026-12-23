@@ -118,7 +118,7 @@ android {
         // Rootfox TV versions itself by build number, see .github/workflows/build.yml
         val foxBuild = System.getenv("ROOTFOX_BUILD")?.toIntOrNull() ?: 0
         versionCode = 1000 + foxBuild
-        versionName = "1.0.$foxBuild"
+        versionName = "1.1.$foxBuild"
         buildConfigField("String", "UPSTREAM_VERSION", "\"${libs.versions.versionName.get()}\"")
 
         manifestPlaceholders["target_sdk_version"] = libs.versions.targetSdk.get()

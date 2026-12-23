@@ -9,6 +9,10 @@
             android:icon="@drawable/search_icon"
             android:title="@string/title_search" />
         <item
+            android:id="@+id/navigation_live_tv"
+            android:icon="@drawable/fox_live_tv"
+            android:title="@string/live_tv" />
+        <item
             android:id="@+id/navigation_library"
             android:icon="@drawable/library_icon_selector"
             android:title="@string/library" />

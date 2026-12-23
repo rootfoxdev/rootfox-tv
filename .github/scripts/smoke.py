@@ -51,7 +51,7 @@ for i in range(8):
     shot(f"02_setup_{i}"); alive("setup")
 time.sleep(4); shot("03_home")
 if not any(n.get("text") == "Add a source" for n in nodes()): sys.exit("Home does not say that there is no source")
-for name in ("search", "downloads", "library"):
+for name in ("search", "live", "downloads", "library"):
     if TAPS: tap(name.capitalize())
     else: adb("shell", "am", "start", "-n", START, "-a", "android.intent.action.VIEW", "-d", f"rootfox:{name}")
     time.sleep(5); shot(f"04_{name}"); alive(name)
@@ -72,6 +72,44 @@ if tap("Add repository", wait=8):
     shot("08b_repo_added"); tap("Open repository", wait=8); shot("08c_repo_open"); alive("repo open")
     print("repo screen:", [n.get("text") or n.get("content-desc") for n in nodes() if n.get("text") or n.get("content-desc")][:60])
     adb("shell", "input", "keyevent", "4"); time.sleep(1)
+
+# Live TV, with the test channels from live_server.py
+served = pathlib.Path(sys.argv[2])
+def key(code, wait=1.5): adb("shell", "input", "keyevent", str(code)); time.sleep(wait)
+def texts(): return [n.get("text") or n.get("content-desc") for n in nodes() if n.get("text") or n.get("content-desc")]
+def need(what, ok):
+    if not ok:
+        shot("10_failed"); print(texts()); print(served.read_text()[-1500:]); sys.exit("Live TV: " + what)
+def hide_keyboard():
+    if "mInputShown=true" in adb("shell", "dumpsys", "input_method"): key(4)
+def wait_served(path, count=1, since=0):
+    for _ in range(40):
+        if served.read_text()[since:].count(path) >= count: return True
+        time.sleep(1)
+    return False
+
+adb("shell", "am", "start", "-n", START, "-a", "android.intent.action.VIEW", "-d", "rootfox:live"); time.sleep(4)
+shot("10_live_empty"); need("no add button", tap("Add playlist"))
+shot("10b_live_add"); need("no link field", tap("M3U link"))
+adb("shell", "input", "text", "http://10.0.2.2:8099/list.m3u"); time.sleep(1); hide_keyboard(); shot("10c_live_link")
+need("no add", tap("Add")); time.sleep(1); shot("10d_live_http")
+need("plain http was used without asking", served.read_text().strip() == "")
+need("not asked about http", tap("Allow for Live TV", wait=5)); shot("10e_live_channels")
+seen = " ".join(texts()); print("channels:", seen)
+for text in ("Test One", "Test Two", "Morning test card", "Evening test card", "News", "Sport"): need(text + " is missing", text in seen)
+tap("Add to favourites"); tap("Favourites"); shot("10f_live_favourites")
+need("favourite", "Test One" in texts() and "Test Two" not in texts()); tap("All")
+tap("Test One", wait=0); need("the first channel does not play", wait_served(".ts", 3)); time.sleep(5); shot("10g_live_one"); alive("channel one")
+mark = len(served.read_text())
+key(166); need("channel up does not work", wait_served("GET /two", 1, mark)); time.sleep(6); shot("10h_live_two"); alive("channel two")
+mark = len(served.read_text())
+key(167); need("channel down does not work", wait_served(".ts", 2, mark)); time.sleep(5); shot("10i_live_one_again"); alive("channel one again")
+key(4, 3)
+if "Test Two" not in texts(): key(4, 3)
+shot("10j_live_back"); need("back does not return to the channels", "Test Two" in texts())
+tap("Recent"); shot("10k_live_recent"); need("recent", "Test Three" not in texts() and "Test Two" in texts()); tap("All")
+tap("Test Three", wait=12); shot("10l_live_broken"); alive("broken channel"); key(4, 3)
+
 adb("shell", "input", "keyevent", "3"); time.sleep(2); shot("09_launcher")
 crash = adb("logcat", "-d", "-b", "crash")
 (out / "logcat.txt").write_text(adb("logcat", "-d", "*:W")[-400000:])

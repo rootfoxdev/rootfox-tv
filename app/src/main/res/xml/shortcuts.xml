@@ -12,6 +12,17 @@
             android:data="rootfox:search" />
     </shortcut>
     <shortcut
+        android:shortcutId="live"
+        android:enabled="true"
+        android:icon="@drawable/fox_live_tv"
+        android:shortcutShortLabel="@string/live_tv">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.rootfox.tv"
+            android:targetClass="com.lagradost.cloudstream3.ui.account.AccountSelectActivity2"
+            android:data="rootfox:live" />
+    </shortcut>
+    <shortcut
         android:shortcutId="downloads"
         android:enabled="true"
         android:icon="@drawable/netflix_download"

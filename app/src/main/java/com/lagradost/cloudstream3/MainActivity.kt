@@ -297,7 +297,11 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     if (str.startsWith("rootfox:")) {
                         val destination = when (str.removePrefix("rootfox:")) {
                             "search" -> R.id.navigation_search
-                            "downloads" -> R.id.navigation_downloads
+                            "live" -> R.id.navigation_live_tv
+                            "downloads" -> {
+                                activity.navigate(R.id.navigation_downloads)
+                                return true
+                            }
                             "library" -> R.id.navigation_library
                             else -> return false
                         }
@@ -524,8 +528,10 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             R.id.navigation_home,
             R.id.navigation_search,
             R.id.navigation_library,
+            R.id.navigation_live_tv,
             R.id.navigation_downloads,
             R.id.navigation_settings,
+            R.id.navigation_settings_rootfox,
             R.id.navigation_download_child,
             R.id.navigation_download_queue,
             R.id.navigation_subtitles,
@@ -599,11 +605,13 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     R.id.navigation_download_queue
                 ) -> {
                     navRailView.menu.findItem(R.id.navigation_downloads).isChecked = true
-                    navView.menu.findItem(R.id.navigation_downloads).isChecked = true
+                    // Downloads is part of the Library on phones
+                    navView.menu.findItem(R.id.navigation_library).isChecked = true
                 }
 
                 in listOf(
                     R.id.navigation_settings,
+                    R.id.navigation_settings_rootfox,
                     R.id.navigation_subtitles,
                     R.id.navigation_chrome_subtitles,
                     R.id.navigation_settings_player,
@@ -797,6 +805,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
                 for (focusView in arrayOf(
                     R.id.navigation_downloads,
+                    R.id.navigation_live_tv,
                     R.id.navigation_home,
                     R.id.navigation_search,
                     R.id.navigation_library,
@@ -1820,6 +1829,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             for (id in arrayOf(
                 R.id.navigation_home,
                 R.id.navigation_search,
+                R.id.navigation_live_tv,
                 R.id.navigation_library,
                 R.id.navigation_downloads,
                 R.id.navigation_settings

@@ -59,6 +59,12 @@ object SettingsRootfoxScreen : SearchableSettings {
                         icon = painterResource(R.drawable.extension_24px),
                         preference = settings.plugins.autoUpdate,
                     ),
+                    Preference.PreferenceItem.SwitchPreference(
+                        title = stringResource(R.string.live_http_setting),
+                        subtitle = stringResource(R.string.live_http_setting_des),
+                        icon = painterResource(R.drawable.fox_live_tv),
+                        preference = settings.live.plainHttp,
+                    ),
                     Preference.PreferenceItem.InfoPreference(
                         title = stringResource(R.string.fox_shield_info)
                     ),

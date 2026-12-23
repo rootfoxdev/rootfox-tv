@@ -847,13 +847,13 @@
     <string name="fox_waiting_for_wifi">Waiting for Wi-Fi</string>
     <string name="fox_shield">Fox Shield</string>
     <string name="fox_plugin_updates_des">Off: plugins only change when you update them yourself</string>
-    <string name="fox_shield_info">Rootfox TV cannot read all your files, install apps or list the apps you have. It has no ads or tracking of its own. Plain HTTP is blocked and links cannot add a plugin repository without asking you. Plugins are still other people\'s code, so only add ones you trust.</string>
+    <string name="fox_shield_info">Rootfox TV cannot read all your files, install apps or list the apps you have. It has no ads or tracking of its own. Plain HTTP is blocked, unless you allow it for Live TV, and links cannot add a plugin repository without asking you. Plugins are still other people\'s code, so only add ones you trust.</string>
     <string name="fox_repo_confirm_title">Add plugin repository?</string>
     <string name="fox_repo_confirm_message">%1$s\n%2$s\n\nPlugins from this repository run inside Rootfox TV. Only add it if you trust the source.</string>
     <string name="fox_welcome_tagline">Tested, not trusted.</string>
     <string name="fox_welcome_built_by">Built by Lovepreet Sandhu</string>
     <string name="fox_whats_new">What\'s new in %s</string>
-    <string name="fox_whats_new_text">• This welcome screen\n• Home tells you when no source is picked\n• Downloads no longer wait 15 seconds before they start</string>
+    <string name="fox_whats_new_text">• Live TV: add your own M3U playlist, with favourites and a now and next guide\n• Channel up and down on the remote switch channels\n• Downloads moved into the Library on phones</string>
     <string name="fox_welcome_never">Don\'t show again</string>
     <string name="fox_close">Close</string>
     <string name="fox_welcome_setting">Welcome screen</string>
@@ -864,4 +864,40 @@
     <string name="fox_add_source_des">There are no sources yet. Add a plugin repository in Extensions to get started.</string>
     <string name="fox_about">About</string>
     <string name="fox_credit">Built on CloudStream %s (GPL-3.0)</string>
+
+    <!-- Live TV -->
+    <string name="live_tv">Live TV</string>
+    <string name="live_empty_title">Bring your own playlist</string>
+    <string name="live_empty_text">Add an M3U link or file from your IPTV provider, or a list of free-to-air channels. Rootfox TV comes without any channels.</string>
+    <string name="live_add_playlist">Add playlist</string>
+    <string name="live_playlists">Playlists</string>
+    <string name="live_default_name">My playlist</string>
+    <string name="live_link_hint">M3U link</string>
+    <string name="live_link_invalid">This is not a link. It has to start with https:// or http://</string>
+    <string name="live_name_hint">Name (optional)</string>
+    <string name="live_guide_hint">TV guide link, XMLTV (optional)</string>
+    <string name="live_from_file">Use a file instead</string>
+    <string name="live_add">Add</string>
+    <string name="live_search">Search %d channels</string>
+    <string name="live_all">All</string>
+    <string name="live_favourites">Favourites</string>
+    <string name="live_recent">Recent</string>
+    <string name="live_next">Next: %s</string>
+    <string name="live_refresh">Refresh</string>
+    <string name="live_add_favourite">Add to favourites</string>
+    <string name="live_remove_favourite">Remove from favourites</string>
+    <string name="live_nothing_here">Nothing here</string>
+    <string name="live_no_favourites">Tap the heart next to a channel to keep it here.</string>
+    <string name="live_no_recent">Channels you watch show up here.</string>
+    <string name="live_no_match">No channel matches your search.</string>
+    <string name="live_no_channels">There are no channels in this playlist. Check that the link points to an M3U file.</string>
+    <string name="live_error_title">Could not load the playlist</string>
+    <string name="live_retry">Try again</string>
+    <string name="live_delete_title">Remove %s?</string>
+    <string name="live_delete_text">This only removes it from Rootfox TV.</string>
+    <string name="live_http_title">This link is not encrypted</string>
+    <string name="live_http_text">Many IPTV services only offer plain HTTP. Your internet provider, or anyone on the same Wi-Fi, can then see what you watch, and your user name and password if they are in the link.\n\nIf you allow it, it counts for Live TV only. Plugins stay blocked.</string>
+    <string name="live_http_allow">Allow for Live TV</string>
+    <string name="live_http_setting">Plain HTTP in Live TV</string>
+    <string name="live_http_setting_des">Off: only encrypted channels and playlists work</string>
 </resources>

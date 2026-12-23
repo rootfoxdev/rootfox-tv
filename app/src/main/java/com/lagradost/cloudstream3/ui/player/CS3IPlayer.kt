@@ -98,6 +98,8 @@ import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
 import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
 import com.lagradost.cloudstream3.ui.subtitles.SaveCaptionStyle
 import com.lagradost.cloudstream3.ui.subtitles.SubtitlesFragment.Companion.applyStyle
+import com.lagradost.cloudstream3.ui.livetv.LiveDataSource
+import com.lagradost.cloudstream3.ui.livetv.LiveTvRepository
 import com.lagradost.cloudstream3.utils.AppContextUtils.isUsingMobileData
 import com.lagradost.cloudstream3.utils.AppContextUtils.setDefaultFocus
 import com.lagradost.cloudstream3.utils.CLEARKEY_DRM_UUID
@@ -956,8 +958,15 @@ class CS3IPlayer : IPlayer {
             val headers =
                 refererMap + link.headers // Adds the headers from the provider, e.g Authorization
 
-            return source.apply {
+            source.apply {
                 setDefaultRequestProperties(headers)
+            }
+
+            // Plain http is blocked everywhere else, and only used here if the user has allowed it for Live TV
+            return if (link.source == LiveTvRepository.SOURCE && LiveTvRepository.allowsPlainHttp()) {
+                LiveDataSource.Factory(source, mapOf("User-Agent" to userAgent) + headers)
+            } else {
+                source
             }
         }
 
