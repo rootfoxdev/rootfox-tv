@@ -174,4 +174,22 @@ class TurboDownloadTest {
         val (_, success) = download(server, 4)
         assertFalse(success)
     }
+
+    @Test
+    fun hlsSegmentsShareConnections() {
+        val server = SlowServer(file).also { server = it }
+        val data = M3u8Helper2.LazyHlsDownloadData(
+            encryptionData = ByteArray(0),
+            encryptionIv = ByteArray(0),
+            isEncrypted = false,
+            allTsLinks = List(6) { M3u8Helper2.TsLink("${server.url}?segment=$it", null) },
+            relativeUrl = server.url,
+            headers = emptyMap()
+        )
+        runBlocking {
+            for (i in 0 until data.size) assertArrayEquals(file, data.resolveLinkSafe(i))
+        }
+        println("TURBO HLS: 6 segments, ${server.connections.get()} sockets opened")
+        assertTrue(server.connections.get() == 1)
+    }
 }

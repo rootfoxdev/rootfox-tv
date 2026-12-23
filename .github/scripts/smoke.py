@@ -41,7 +41,7 @@ adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
 print(adb("shell", "am", "start", "-W", "-n", START))
 time.sleep(12); shot("01_first_start"); alive("start")
 for i in range(8):
-    if not tap("Next", "Skip setup", "Skip", "Finish", "OK", "Dismiss"): break
+    if not tap("Next", "Done", "Skip setup", "Dismiss"): break
     shot(f"02_setup_{i}"); alive("setup")
 time.sleep(2); shot("03_home")
 for name in ("search", "downloads", "library"):
@@ -51,11 +51,17 @@ if tap("Settings"):
     shot("05_settings"); alive("settings")
     if tap("Rootfox TV"):
         shot("06_rootfox_settings")
+        adb("shell", "input", "swipe", "500", "900", "500", "200"); time.sleep(1); shot("06b_rootfox_settings_end")
+        adb("shell", "input", "swipe", "500", "200", "500", "900"); time.sleep(1)
         tap("Download button"); shot("07_download_handler"); adb("shell", "input", "keyevent", "4"); time.sleep(1)
         alive("rootfox settings")
 adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d",
     "cloudstreamrepo://raw.githubusercontent.com/recloudstream/extensions/master/repo.json", PKG)
 time.sleep(10); shot("08_repo_confirm"); alive("repo link")
+if tap("Add repository", wait=8):
+    shot("08b_repo_added"); tap("Open repository", wait=8); shot("08c_repo_open"); alive("repo open")
+    print("repo screen:", [n.get("text") or n.get("content-desc") for n in nodes() if n.get("text") or n.get("content-desc")][:60])
+    adb("shell", "input", "keyevent", "4"); time.sleep(1)
 adb("shell", "input", "keyevent", "3"); time.sleep(2); shot("09_launcher")
 crash = adb("logcat", "-d", "-b", "crash")
 (out / "logcat.txt").write_text(adb("logcat", "-d", "*:W")[-400000:])
