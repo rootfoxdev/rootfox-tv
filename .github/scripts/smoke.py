@@ -62,7 +62,7 @@ else:
     else:
         shot("06_rootfox_settings")
         adb("shell", "input", "swipe", "500", "900", "500", "200"); time.sleep(1); shot("06b_rootfox_settings_end")
-        adb("shell", "input", "swipe", "500", "200", "500", "900"); time.sleep(1)
+        for _ in range(3): adb("shell", "input", "swipe", "500", "200", "500", "900"); time.sleep(1)
         tap("Download button"); shot("07_download_handler"); adb("shell", "input", "keyevent", "4"); time.sleep(1)
         alive("rootfox settings")
 adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d",

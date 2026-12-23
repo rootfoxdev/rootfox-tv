@@ -299,7 +299,16 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                             "search" -> R.id.navigation_search
                             "live" -> R.id.navigation_live_tv
                             "downloads" -> {
-                                activity.navigate(R.id.navigation_downloads)
+                                val rail = activity?.findViewById<NavigationRailView>(R.id.nav_rail_view)
+                                if (rail?.isVisible == true) {
+                                    rail.selectedItemId = R.id.navigation_downloads
+                                } else {
+                                    // Not a tab here, see bottom_nav_menu_phone.xml
+                                    activity.navigate(
+                                        R.id.navigation_downloads,
+                                        navOptions = NavOptions.Builder().setLaunchSingleTop(true).build()
+                                    )
+                                }
                                 return true
                             }
                             "library" -> R.id.navigation_library
@@ -785,6 +794,14 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
         // Check if we are already at the selected destination
         if (navController.currentDestination?.id == destinationId) return false
+
+        // Downloads is not a tab on phones, but opened on top of one. Close it, or it would come back with that tab.
+        if (binding?.navView?.isVisible == true &&
+            navController.currentDestination?.id in setOf(R.id.navigation_downloads, R.id.navigation_download_child)
+        ) {
+            navController.popBackStack(R.id.navigation_downloads, true)
+            if (navController.currentDestination?.id == destinationId) return true
+        }
 
         // Make all nav buttons focus on this specific view when nextFocusRightId
         val targetView = when (destinationId) {
