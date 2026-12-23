@@ -1,0 +1,2 @@
+--------- beginning of main
+12-23 07:09:41.864  4565  4596 I FOXTEST : status=Success time=1079ms file=(Rootfox test 1798009780785.mp4, content://media/external_primary/downloads/1000000020)

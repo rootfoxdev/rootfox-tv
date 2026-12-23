@@ -1,0 +1,800 @@
+07:02:49
+Mem:           15700        5397         246          56       10446       10302
+MemTotal:        4016520 kB
+MemFree:          612000 kB
+MemAvailable:    2580484 kB
+           TOTAL PSS:   103059            TOTAL RSS:   226004      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:02:53
+Mem:           15700        5498         213          56       10399       10202
+MemTotal:        4016520 kB
+MemFree:          720108 kB
+MemAvailable:    2751340 kB
+           TOTAL PSS:   103416            TOTAL RSS:   226636      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:02:56
+Mem:           15700        5500         205          56       10404       10200
+MemTotal:        4016520 kB
+MemFree:          633952 kB
+MemAvailable:    2674696 kB
+           TOTAL PSS:    93550            TOTAL RSS:   217452      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:00
+Mem:           15700        5517         208          56       10385       10183
+MemTotal:        4016520 kB
+MemFree:          562632 kB
+MemAvailable:    2612884 kB
+           TOTAL PSS:    93463            TOTAL RSS:   217440      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:03
+Mem:           15700        5536         203          56       10351       10164
+MemTotal:        4016520 kB
+MemFree:          526512 kB
+MemAvailable:    2579928 kB
+           TOTAL PSS:    93557            TOTAL RSS:   217884      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:06
+Mem:           15700        5550         207          56       10333       10150
+MemTotal:        4016520 kB
+MemFree:          530060 kB
+MemAvailable:    2583644 kB
+           TOTAL PSS:   106791            TOTAL RSS:   230588      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:09
+Mem:           15700        5554         201          56       10334       10145
+MemTotal:        4016520 kB
+MemFree:          588480 kB
+MemAvailable:    2642072 kB
+           TOTAL PSS:    99365            TOTAL RSS:   223164      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:12
+Mem:           15700        5556         199          56       10334       10143
+MemTotal:        4016520 kB
+MemFree:          583108 kB
+MemAvailable:    2637000 kB
+           TOTAL PSS:    97812            TOTAL RSS:   221744      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:15
+Mem:           15700        5556         198          56       10335       10143
+MemTotal:        4016520 kB
+MemFree:          580336 kB
+MemAvailable:    2634272 kB
+           TOTAL PSS:    97947            TOTAL RSS:   221924      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:18
+Mem:           15700        5558         197          56       10335       10142
+MemTotal:        4016520 kB
+MemFree:          612116 kB
+MemAvailable:    2666088 kB
+           TOTAL PSS:    98754            TOTAL RSS:   222632      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:22
+Mem:           15700        5566         308          56       10215       10134
+MemTotal:        4016520 kB
+MemFree:          592460 kB
+MemAvailable:    2646392 kB
+           TOTAL PSS:    98365            TOTAL RSS:   222404      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:25
+Mem:           15700        5568         301          56       10220       10131
+MemTotal:        4016520 kB
+MemFree:          590444 kB
+MemAvailable:    2644412 kB
+           TOTAL PSS:    98642            TOTAL RSS:   222652      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:28
+Mem:           15700        5569         300          56       10220       10131
+MemTotal:        4016520 kB
+MemFree:          601796 kB
+MemAvailable:    2655408 kB
+           TOTAL PSS:    98999            TOTAL RSS:   222888      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:31
+Mem:           15700        5571         298          56       10220       10129
+MemTotal:        4016520 kB
+MemFree:          619396 kB
+MemAvailable:    2672476 kB
+           TOTAL PSS:    98682            TOTAL RSS:   222572      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:34
+Mem:           15700        5571         298          56       10221       10129
+MemTotal:        4016520 kB
+MemFree:          614396 kB
+MemAvailable:    2667536 kB
+           TOTAL PSS:   100132            TOTAL RSS:   224500      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:37
+Mem:           15700        5571         297          56       10221       10128
+MemTotal:        4016520 kB
+MemFree:          637996 kB
+MemAvailable:    2691192 kB
+           TOTAL PSS:    99526            TOTAL RSS:   223752      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:41
+Mem:           15700        5573         296          56       10221       10127
+MemTotal:        4016520 kB
+MemFree:          644540 kB
+MemAvailable:    2697792 kB
+           TOTAL PSS:    99253            TOTAL RSS:   223480      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:44
+Mem:           15700        5573         295          56       10221       10127
+MemTotal:        4016520 kB
+MemFree:          628004 kB
+MemAvailable:    2681288 kB
+           TOTAL PSS:    99166            TOTAL RSS:   223552      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:47
+Mem:           15700        5584         284          56       10222       10116
+MemTotal:        4016520 kB
+MemFree:          641612 kB
+MemAvailable:    2698748 kB
+           TOTAL PSS:   101342            TOTAL RSS:   226688      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:50
+Mem:           15700        5585         283          56       10222       10115
+MemTotal:        4016520 kB
+MemFree:          641108 kB
+MemAvailable:    2698344 kB
+           TOTAL PSS:   101669            TOTAL RSS:   227028      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:53
+Mem:           15700        5586         281          56       10222       10114
+MemTotal:        4016520 kB
+MemFree:          644888 kB
+MemAvailable:    2702124 kB
+           TOTAL PSS:   100174            TOTAL RSS:   225532      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:56
+Mem:           15700        5585         281          56       10223       10114
+MemTotal:        4016520 kB
+MemFree:          644648 kB
+MemAvailable:    2702388 kB
+           TOTAL PSS:   102298            TOTAL RSS:   228304      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:03:59
+Mem:           15700        5586         280          56       10223       10113
+MemTotal:        4016520 kB
+MemFree:          644396 kB
+MemAvailable:    2702140 kB
+           TOTAL PSS:   101250            TOTAL RSS:   227256      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:02
+Mem:           15700        5247         620          56       10223       10453
+MemTotal:        4016520 kB
+MemFree:          643892 kB
+MemAvailable:    2701636 kB
+           TOTAL PSS:   102368            TOTAL RSS:   228572      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:05
+Mem:           15700        5246         620          56       10223       10454
+MemTotal:        4016520 kB
+MemFree:          644156 kB
+MemAvailable:    2701932 kB
+           TOTAL PSS:   101451            TOTAL RSS:   227800      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:09
+Mem:           15700        5245         621          56       10223       10455
+MemTotal:        4016520 kB
+MemFree:          642644 kB
+MemAvailable:    2700564 kB
+           TOTAL PSS:   113131            TOTAL RSS:   239948      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:12
+Mem:           15700        5245         621          56       10224       10455
+MemTotal:        4016520 kB
+MemFree:          642644 kB
+MemAvailable:    2700580 kB
+           TOTAL PSS:   115559            TOTAL RSS:   242388      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:15
+Mem:           15700        5245         621          56       10224       10454
+MemTotal:        4016520 kB
+MemFree:          642644 kB
+MemAvailable:    2700580 kB
+           TOTAL PSS:   115011            TOTAL RSS:   241868      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:18
+Mem:           15700        5245         617          56       10227       10455
+MemTotal:        4016520 kB
+MemFree:          641636 kB
+MemAvailable:    2700004 kB
+           TOTAL PSS:   113199            TOTAL RSS:   240316      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:21
+Mem:           15700        5245         616          56       10228       10454
+MemTotal:        4016520 kB
+MemFree:          635588 kB
+MemAvailable:    2693360 kB
+           TOTAL PSS:   113404            TOTAL RSS:   240092      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:24
+Mem:           15700        5246         616          56       10228       10454
+MemTotal:        4016520 kB
+MemFree:          635588 kB
+MemAvailable:    2693376 kB
+           TOTAL PSS:   113963            TOTAL RSS:   240760      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:28
+Mem:           15700        5246         616          56       10228       10454
+MemTotal:        4016520 kB
+MemFree:          639116 kB
+MemAvailable:    2696940 kB
+           TOTAL PSS:   114872            TOTAL RSS:   241720      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:31
+Mem:           15700        5246         616          56       10228       10454
+MemTotal:        4016520 kB
+MemFree:          640880 kB
+MemAvailable:    2698708 kB
+           TOTAL PSS:   114164            TOTAL RSS:   241012      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:34
+Mem:           15700        5246         616          56       10228       10454
+MemTotal:        4016520 kB
+MemFree:          640880 kB
+MemAvailable:    2698708 kB
+           TOTAL PSS:   113980            TOTAL RSS:   240828      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:37
+Mem:           15700        5245         616          56       10228       10455
+MemTotal:        4016520 kB
+MemFree:          621476 kB
+MemAvailable:    2679280 kB
+           TOTAL PSS:   113824            TOTAL RSS:   240852      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:40
+Mem:           15700        5245         616          56       10228       10454
+MemTotal:        4016520 kB
+MemFree:          639872 kB
+MemAvailable:    2697692 kB
+           TOTAL PSS:   116392            TOTAL RSS:   243344      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:43
+Mem:           15700        5245         616          56       10228       10454
+MemTotal:        4016520 kB
+MemFree:          639872 kB
+MemAvailable:    2697696 kB
+           TOTAL PSS:   114876            TOTAL RSS:   241828      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:46
+Mem:           15700        5246         615          56       10229       10454
+MemTotal:        4016520 kB
+MemFree:          627808 kB
+MemAvailable:    2685620 kB
+           TOTAL PSS:   114503            TOTAL RSS:   241608      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:49
+Mem:           15700        5247         614          56       10229       10453
+MemTotal:        4016520 kB
+MemFree:          620500 kB
+MemAvailable:    2678700 kB
+           TOTAL PSS:   132637            TOTAL RSS:   259776      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:53
+Mem:           15700        5247         614          56       10229       10453
+MemTotal:        4016520 kB
+MemFree:          620500 kB
+MemAvailable:    2678500 kB
+           TOTAL PSS:   127057            TOTAL RSS:   254196      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:56
+Mem:           15700        5247         614          56       10229       10453
+MemTotal:        4016520 kB
+MemFree:          619744 kB
+MemAvailable:    2677748 kB
+           TOTAL PSS:   125319            TOTAL RSS:   252500      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:04:59
+Mem:           15700        5247         614          56       10229       10453
+MemTotal:        4016520 kB
+MemFree:          614452 kB
+MemAvailable:    2672568 kB
+           TOTAL PSS:   129201            TOTAL RSS:   256380      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:02
+Mem:           15700        5248         612          56       10229       10451
+MemTotal:        4016520 kB
+MemFree:          614452 kB
+MemAvailable:    2672568 kB
+           TOTAL PSS:   125805            TOTAL RSS:   252984      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:05
+Mem:           15700        5249         612          56       10229       10451
+MemTotal:        4016520 kB
+MemFree:          614452 kB
+MemAvailable:    2672552 kB
+           TOTAL PSS:   126045            TOTAL RSS:   253244      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:09
+Mem:           15700        5259         601          56       10229       10441
+MemTotal:        4016520 kB
+MemFree:          613696 kB
+MemAvailable:    2671828 kB
+           TOTAL PSS:   124947            TOTAL RSS:   252324      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:12
+Mem:           15700        5292         568          56       10230       10408
+MemTotal:        4016520 kB
+MemFree:          636628 kB
+MemAvailable:    2694792 kB
+           TOTAL PSS:   125628            TOTAL RSS:   252880      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:16
+Mem:           15700        5293         567          56       10230       10406
+MemTotal:        4016520 kB
+MemFree:          642676 kB
+MemAvailable:    2700844 kB
+           TOTAL PSS:   125832            TOTAL RSS:   253204      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:19
+Mem:           15700        5295         564          56       10230       10405
+MemTotal:        4016520 kB
+MemFree:          660424 kB
+MemAvailable:    2718656 kB
+           TOTAL PSS:   125313            TOTAL RSS:   252892      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:22
+Mem:           15700        5296         564          56       10230       10404
+MemTotal:        4016520 kB
+MemFree:          653900 kB
+MemAvailable:    2712096 kB
+           TOTAL PSS:   126001            TOTAL RSS:   253464      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:25
+Mem:           15700        5296         563          56       10231       10404
+MemTotal:        4016520 kB
+MemFree:          650636 kB
+MemAvailable:    2708932 kB
+           TOTAL PSS:   127053            TOTAL RSS:   254576      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:29
+Mem:           15700        5296         563          56       10231       10404
+MemTotal:        4016520 kB
+MemFree:          650396 kB
+MemAvailable:    2708660 kB
+           TOTAL PSS:   126293            TOTAL RSS:   253840      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:32
+Mem:           15700        5296         563          56       10231       10404
+MemTotal:        4016520 kB
+MemFree:          622436 kB
+MemAvailable:    2680748 kB
+           TOTAL PSS:   126539            TOTAL RSS:   254264      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:35
+Mem:           15700        5296         563          56       10231       10404
+MemTotal:        4016520 kB
+MemFree:          642092 kB
+MemAvailable:    2700412 kB
+           TOTAL PSS:   126497            TOTAL RSS:   254072      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:38
+Mem:           15700        5297         562          56       10231       10403
+MemTotal:        4016520 kB
+MemFree:          642848 kB
+MemAvailable:    2701184 kB
+           TOTAL PSS:   126271            TOTAL RSS:   254028      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:41
+Mem:           15700        5297         561          56       10231       10403
+MemTotal:        4016520 kB
+MemFree:          625632 kB
+MemAvailable:    2683424 kB
+           TOTAL PSS:   126250            TOTAL RSS:   253896      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:44
+Mem:           15700        5299         560          56       10231       10401
+MemTotal:        4016520 kB
+MemFree:          620168 kB
+MemAvailable:    2677976 kB
+           TOTAL PSS:   126403            TOTAL RSS:   254164      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:47
+Mem:           15700        5299         559          56       10231       10401
+MemTotal:        4016520 kB
+MemFree:          616640 kB
+MemAvailable:    2674456 kB
+           TOTAL PSS:   126725            TOTAL RSS:   254328      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:51
+Mem:           15700        5300         558          56       10232       10400
+MemTotal:        4016520 kB
+MemFree:          616388 kB
+MemAvailable:    2674220 kB
+           TOTAL PSS:   126115            TOTAL RSS:   253908      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:54
+Mem:           15700        5414         441          56       10234       10285
+MemTotal:        4016520 kB
+MemFree:          578040 kB
+MemAvailable:    2636920 kB
+           TOTAL PSS:   142774            TOTAL RSS:   284192      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:05:57
+Mem:           15700        5417         438          56       10234       10283
+MemTotal:        4016520 kB
+MemFree:          577284 kB
+MemAvailable:    2639348 kB
+           TOTAL PSS:   140832            TOTAL RSS:   282384      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:01
+Mem:           15700        5428         426          56       10235       10271
+MemTotal:        4016520 kB
+MemFree:          576780 kB
+MemAvailable:    2638968 kB
+           TOTAL PSS:   140647            TOTAL RSS:   282220      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:04
+Mem:           15700        5446         408          56       10236       10254
+MemTotal:        4016520 kB
+MemFree:          576060 kB
+MemAvailable:    2638288 kB
+           TOTAL PSS:   140591            TOTAL RSS:   282176      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:07
+Mem:           15700        5462         390          56       10238       10238
+MemTotal:        4016520 kB
+MemFree:          575136 kB
+MemAvailable:    2638448 kB
+           TOTAL PSS:   139276            TOTAL RSS:   281420      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:10
+Mem:           15700        5564         287          56       10238       10136
+MemTotal:        4016520 kB
+MemFree:          575136 kB
+MemAvailable:    2638560 kB
+           TOTAL PSS:   138762            TOTAL RSS:   280992      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:14
+Mem:           15700        5564         287          56       10238       10135
+MemTotal:        4016520 kB
+MemFree:          574912 kB
+MemAvailable:    2639392 kB
+           TOTAL PSS:   138394            TOTAL RSS:   280720      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:17
+Mem:           15700        5587         264          56       10239       10112
+MemTotal:        4016520 kB
+MemFree:          574660 kB
+MemAvailable:    2637356 kB
+           TOTAL PSS:   138272            TOTAL RSS:   280492      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:21
+Mem:           15700        5587         264          56       10239       10112
+MemTotal:        4016520 kB
+MemFree:          574408 kB
+MemAvailable:    2637168 kB
+           TOTAL PSS:   136446            TOTAL RSS:   278704      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:25
+Mem:           15700        5587         263          56       10239       10113
+MemTotal:        4016520 kB
+MemFree:          574156 kB
+MemAvailable:    2652408 kB
+           TOTAL PSS:   137608            TOTAL RSS:   279852      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:28
+Mem:           15700        5588         263          56       10240       10112
+MemTotal:        4016520 kB
+MemFree:          559540 kB
+MemAvailable:    2637812 kB
+           TOTAL PSS:   136369            TOTAL RSS:   278876      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:31
+Mem:           15700        5590         260          56       10240       10110
+MemTotal:        4016520 kB
+MemFree:          549404 kB
+MemAvailable:    2627680 kB
+           TOTAL PSS:   136235            TOTAL RSS:   278732      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:34
+Mem:           15700        5590         260          56       10240       10109
+MemTotal:        4016520 kB
+MemFree:          550468 kB
+MemAvailable:    2628784 kB
+           TOTAL PSS:   136772            TOTAL RSS:   279020      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:37
+Mem:           15700        5591         259          56       10240       10109
+MemTotal:        4016520 kB
+MemFree:          572892 kB
+MemAvailable:    2651224 kB
+           TOTAL PSS:   133782            TOTAL RSS:   276144      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:40
+Mem:           15700        5591         259          56       10240       10109
+MemTotal:        4016520 kB
+MemFree:          579448 kB
+MemAvailable:    2657748 kB
+           TOTAL PSS:   133677            TOTAL RSS:   276192      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:44
+Mem:           15700        5591         259          56       10240       10108
+MemTotal:        4016520 kB
+MemFree:          567352 kB
+MemAvailable:    2645688 kB
+           TOTAL PSS:   133490            TOTAL RSS:   276004      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:47
+Mem:           15700        5588         262          56       10240       10112
+MemTotal:        4016520 kB
+MemFree:          569116 kB
+MemAvailable:    2647460 kB
+           TOTAL PSS:   136596            TOTAL RSS:   278876      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:50
+Mem:           15700        5588         262          56       10240       10112
+MemTotal:        4016520 kB
+MemFree:          568612 kB
+MemAvailable:    2646956 kB
+           TOTAL PSS:   135720            TOTAL RSS:   278060      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:53
+Mem:           15700        5588         262          56       10240       10112
+MemTotal:        4016520 kB
+MemFree:          568612 kB
+MemAvailable:    2647076 kB
+           TOTAL PSS:   135056            TOTAL RSS:   277448      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:56
+Mem:           15700        5588         261          56       10240       10111
+MemTotal:        4016520 kB
+MemFree:          568612 kB
+MemAvailable:    2647100 kB
+           TOTAL PSS:   134364            TOTAL RSS:   276760      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:06:59
+Mem:           15700        5589         260          56       10240       10110
+MemTotal:        4016520 kB
+MemFree:          568108 kB
+MemAvailable:    2646604 kB
+           TOTAL PSS:   136292            TOTAL RSS:   278708      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:02
+Mem:           15700        5590         260          56       10241       10110
+MemTotal:        4016520 kB
+MemFree:          552988 kB
+MemAvailable:    2631520 kB
+           TOTAL PSS:   134936            TOTAL RSS:   277612      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:05
+Mem:           15700        5589         261          56       10241       10111
+MemTotal:        4016520 kB
+MemFree:          560044 kB
+MemAvailable:    2638536 kB
+           TOTAL PSS:   133588            TOTAL RSS:   276004      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:09
+Mem:           15700        5589         261          56       10241       10111
+MemTotal:        4016520 kB
+MemFree:          543412 kB
+MemAvailable:    2621880 kB
+           TOTAL PSS:   133664            TOTAL RSS:   276080      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:12
+Mem:           15700        5588         261          56       10241       10111
+MemTotal:        4016520 kB
+MemFree:          543412 kB
+MemAvailable:    2621924 kB
+           TOTAL PSS:   133624            TOTAL RSS:   276040      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:15
+Mem:           15700        5587         263          56       10241       10113
+MemTotal:        4016520 kB
+MemFree:          543412 kB
+MemAvailable:    2621920 kB
+           TOTAL PSS:   133660            TOTAL RSS:   276076      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:18
+Mem:           15700        5586         263          56       10241       10113
+MemTotal:        4016520 kB
+MemFree:          543412 kB
+MemAvailable:    2621928 kB
+           TOTAL PSS:   133608            TOTAL RSS:   276024      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:21
+Mem:           15700        5586         262          56       10241       10113
+MemTotal:        4016520 kB
+MemFree:          556516 kB
+MemAvailable:    2635044 kB
+           TOTAL PSS:   133370            TOTAL RSS:   276036      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:24
+Mem:           15700        5586         262          56       10241       10113
+MemTotal:        4016520 kB
+MemFree:          556516 kB
+MemAvailable:    2635068 kB
+           TOTAL PSS:   136032            TOTAL RSS:   278512      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:27
+Mem:           15700        5586         262          56       10242       10114
+MemTotal:        4016520 kB
+MemFree:          556024 kB
+MemAvailable:    2634576 kB
+           TOTAL PSS:   134569            TOTAL RSS:   277304      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:30
+Mem:           15700        5586         261          56       10242       10114
+MemTotal:        4016520 kB
+MemFree:          562324 kB
+MemAvailable:    2641076 kB
+           TOTAL PSS:   134595            TOTAL RSS:   277356      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:34
+Mem:           15700        5586         261          56       10243       10114
+MemTotal:        4016520 kB
+MemFree:          561848 kB
+MemAvailable:    2625320 kB
+           TOTAL PSS:   138952            TOTAL RSS:   281524      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:37
+Mem:           15700        5586         261          56       10243       10114
+MemTotal:        4016520 kB
+MemFree:          561344 kB
+MemAvailable:    2624912 kB
+           TOTAL PSS:   137861            TOTAL RSS:   280592      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:41
+Mem:           15700        5587         259          56       10244       10113
+MemTotal:        4016520 kB
+MemFree:          560180 kB
+MemAvailable:    2624848 kB
+           TOTAL PSS:   138934            TOTAL RSS:   281632      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:44
+Mem:           15700        5587         259          56       10244       10113
+MemTotal:        4016520 kB
+MemFree:          560180 kB
+MemAvailable:    2625896 kB
+           TOTAL PSS:   138354            TOTAL RSS:   281104      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:47
+Mem:           15700        5587         259          56       10244       10112
+MemTotal:        4016520 kB
+MemFree:          560180 kB
+MemAvailable:    2639256 kB
+           TOTAL PSS:   136783            TOTAL RSS:   279676      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:51
+Mem:           15700        5587         258          56       10244       10112
+MemTotal:        4016520 kB
+MemFree:          553124 kB
+MemAvailable:    2632236 kB
+           TOTAL PSS:   135434            TOTAL RSS:   278356      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:54
+Mem:           15700        5587         258          56       10244       10113
+MemTotal:        4016520 kB
+MemFree:          550856 kB
+MemAvailable:    2629952 kB
+           TOTAL PSS:   135169            TOTAL RSS:   277840      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:07:57
+Mem:           15700        5589         257          56       10244       10111
+MemTotal:        4016520 kB
+MemFree:          541028 kB
+MemAvailable:    2620128 kB
+           TOTAL PSS:   135044            TOTAL RSS:   277988      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:08:00
+Mem:           15700        5592         253          56       10244       10107
+MemTotal:        4016520 kB
+MemFree:          533732 kB
+MemAvailable:    2612808 kB
+           TOTAL PSS:   134339            TOTAL RSS:   277284      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:08:03
+Mem:           15700        5592         253          56       10245       10107
+MemTotal:        4016520 kB
+MemFree:          533732 kB
+MemAvailable:    2612796 kB
+           TOTAL PSS:   136681            TOTAL RSS:   279380      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s
+07:08:06
+Mem:           15700        5596         249          56       10245       10103
+MemTotal:        4016520 kB
+MemFree:          553640 kB
+MemAvailable:    2633168 kB
+           TOTAL PSS:   134686            TOTAL RSS:   277864      TOTAL SWAP (KB):        0
+3902 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/q
+4133 /usr/bin/sh -c (while sleep 3; do date +%T; free -m | s

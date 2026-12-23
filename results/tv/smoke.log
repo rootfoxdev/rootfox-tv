@@ -1,0 +1,22 @@
+Starting: Intent { cmp=dev.rootfox.tv/com.lagradost.cloudstream3.ui.account.AccountSelectActivity2 }
+Status: ok
+LaunchState: COLD
+Activity: dev.rootfox.tv/com.lagradost.cloudstream3.MainActivity
+TotalTime: 3150
+WaitTime: 3173
+Complete
+
+not found: ('Next', 'Done', 'Skip setup', 'Dismiss') ['None', 'Add a source', 'There are no sources yet. Add a plugin repository in Extensions to get started.']
+repo screen: ['Home', 'Search', 'Live TV', 'Library', 'Downloads', 'Settings', 'account', 'Cloudstream providers repository', 'Search', 'Extension languages', 'Movies', 'TV Series', 'Anime', 'Asian Dramas', 'Cartoons', 'Documentaries', 'Livestreams', 'Torrents', 'NSFW', 'Dailymotion', 'v4', '11 kB', 'Watch content from Dailymotion', 'Download', 'InternetArchive', 'v1', '28 kB', 'Watch content from the Internet Archive at archive.org', 'Download', 'Invidious', 'v9', '14 kB', 'Watch content from any invidious instance', 'Download', 'Twitch', 'v2', '15 kB', 'Watch livestreams from Twitch', 'Download', 'Youtube', 'v1', '13 kB', 'Watch Youtube in Cloudstream', 'Download']
+channels: Home Search Live TV Library Downloads Settings account Search 3 channels Playlists All Favourites Recent News Sport T Test One Morning test card Next: Evening test card Add to favourites T Test Two Sport Add to favourites T Test Three Sport Add to favourites
+focus: 
+focus: Add a source dev.rootfox.tv:id/home_reload_connectionerror
+focus: Live TV dev.rootfox.tv:id/navigation_live_tv
+focus: Live TV dev.rootfox.tv:id/navigation_live_tv
+focus: Live TV dev.rootfox.tv:id/navigation_live_tv
+focus: T Test One Morning test card Next: Evening test card 
+focus after the player: T Test One Morning test card Next: Evening test card 
+focus at the end: T Test Three Sport 
+focus left: Live TV dev.rootfox.tv:id/navigation_live_tv
+
+SMOKE OK

@@ -1,0 +1,190 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: testStableDebugUnitTest --tests *TurboDownloadTest* --tests *LiveTvTest* assembleStableRelease
+
+> Configure project :app
+No prerelease signing config!
+
+> Configure project :library
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :library:androidPreBuild UP-TO-DATE
+> Task :library:preAndroidMainBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preStableDebugBuild UP-TO-DATE
+> Task :shared:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :shared:convertXmlValueResourcesForCommonMain
+> Task :shared:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForCommonMain
+> Task :shared:prepareComposeResourcesTaskForCommonMain
+> Task :shared:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :shared:androidPreBuild UP-TO-DATE
+> Task :shared:preAndroidMainBuild UP-TO-DATE
+> Task :library:generateAndroidMainEmptyResourceFiles
+> Task :shared:generateAndroidMainEmptyResourceFiles
+> Task :app:generateStableDebugResources FROM-CACHE
+> Task :shared:packageAndroidMainResources FROM-CACHE
+> Task :app:packageStableDebugResources FROM-CACHE
+> Task :shared:parseAndroidMainLocalResources FROM-CACHE
+> Task :shared:generateAndroidMainRFile FROM-CACHE
+> Task :app:generateStableDebugBuildConfig
+> Task :library:kmpPartiallyResolvedDependenciesChecker
+> Task :library:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :library:generateBuildKonfig FROM-CACHE
+> Task :app:processStableDebugNavigationResources FROM-CACHE
+> Task :app:parseStableDebugLocalResources FROM-CACHE
+> Task :app:generateStableDebugRFile FROM-CACHE
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:generateResourceAccessorsForAndroidMain NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsStableDebug
+> Task :shared:generateComposeResClass
+> Task :shared:generateExpectResourceCollectorsForCommonMain
+> Task :app:javaPreCompileStableDebug FROM-CACHE
+> Task :shared:generateResourceAccessorsForCommonMain
+> Task :shared:generateActualResourceCollectorsForAndroidMain
+> Task :library:writeAndroidMainAarMetadata
+> Task :shared:writeAndroidMainAarMetadata
+> Task :app:mapStableDebugSourceSetPaths
+> Task :app:compileStableDebugNavigationResources FROM-CACHE
+> Task :app:createStableDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksStableDebug FROM-CACHE
+> Task :library:processAndroidMainManifest FROM-CACHE
+> Task :shared:processAndroidMainManifest FROM-CACHE
+> Task :app:checkStableDebugAarMetadata
+> Task :shared:mapAndroidMainSourceSetPaths
+> Task :shared:compileAndroidMainLibraryResources FROM-CACHE
+> Task :app:preStableDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileStableDebugUnitTest FROM-CACHE
+> Task :app:preStableReleaseBuild UP-TO-DATE
+> Task :library:compileAndroidMain FROM-CACHE
+> Task :app:processStableDebugMainManifest FROM-CACHE
+> Task :app:mergeStableReleaseJniLibFolders
+> Task :app:processStableDebugManifest FROM-CACHE
+> Task :app:processStableDebugManifestForPackage FROM-CACHE
+> Task :library:compressAndroidMainJavaRes FROM-CACHE
+> Task :library:mergeAndroidMainJniLibFolders
+> Task :library:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :library:copyAndroidMainJniLibsProjectOnly
+> Task :shared:mergeAndroidMainJniLibFolders
+> Task :shared:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :shared:copyAndroidMainJniLibsProjectOnly
+> Task :library:bundleAndroidMainClassesToCompileJar
+> Task :library:bundleAndroidMainClassesToRuntimeJar
+> Task :library:prepareAndroidMainArtProfile
+> Task :shared:prepareAndroidMainArtProfile
+> Task :app:mergeStableDebugResources FROM-CACHE
+> Task :app:mergeStableReleaseArtProfile
+> Task :app:dataBindingGenBaseClassesStableDebug FROM-CACHE
+> Task :shared:compileAndroidMain FROM-CACHE
+> Task :shared:bundleAndroidMainClassesToCompileJar
+> Task :app:processStableDebugResources FROM-CACHE
+> Task :shared:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:compressAndroidMainJavaRes FROM-CACHE
+> Task :app:expandStableReleaseL8ArtProfileWildcards FROM-CACHE
+> Task :app:mergeStableReleaseNativeLibs
+> Task :app:checkStableReleaseDuplicateClasses
+> Task :app:dataBindingMergeDependencyArtifactsStableRelease
+> Task :app:generateStableReleaseResources FROM-CACHE
+
+> Task :app:stripStableReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libass.so, libavcodec.so, libavformat.so, libavutil.so, libconscrypt_jni.so, libcs3ass.so, libgojni.so, libmedia3ext.so, libmediainfo.so, libquickjs.so, libswresample.so, libswscale.so. Run with --info option to learn more.
+
+> Task :app:extractStableReleaseNativeSymbolTables FROM-CACHE
+> Task :app:mergeStableReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:processStableReleaseNavigationResources FROM-CACHE
+> Task :app:packageStableReleaseResources FROM-CACHE
+> Task :app:generateStableReleaseBuildConfig
+> Task :app:parseStableReleaseLocalResources FROM-CACHE
+> Task :app:mergeStableReleaseResources FROM-CACHE
+> Task :app:javaPreCompileStableRelease FROM-CACHE
+> Task :app:generateStableReleaseRFile FROM-CACHE
+> Task :app:mapStableReleaseSourceSetPaths
+> Task :app:compileStableReleaseNavigationResources FROM-CACHE
+> Task :app:dataBindingGenBaseClassesStableRelease FROM-CACHE
+> Task :app:createStableReleaseCompatibleScreenManifests
+> Task :app:checkStableReleaseAarMetadata
+> Task :app:extractDeepLinksStableRelease FROM-CACHE
+> Task :app:processStableReleaseMainManifest FROM-CACHE
+> Task :app:processStableReleaseManifest FROM-CACHE
+> Task :app:processStableReleaseManifestForPackage FROM-CACHE
+> Task :app:processStableReleaseResources FROM-CACHE
+> Task :app:mergeStableReleaseStartupProfile
+> Task :app:generateGitHash
+> Task :app:generateStableReleaseAssets UP-TO-DATE
+> Task :shared:generateAndroidMainAssets UP-TO-DATE
+> Task :shared:mergeAndroidMainAssets
+> Task :app:mergeStableReleaseAssets
+> Task :app:desugarStableReleaseFileDependencies FROM-CACHE
+> Task :app:compressStableReleaseAssets
+> Task :app:extractStableReleaseVersionControlInfo
+> Task :app:optimizeStableReleaseResources FROM-CACHE
+> Task :app:mergeExtDexStableRelease FROM-CACHE
+> Task :app:writeStableReleaseAppMetadata
+> Task :app:writeStableReleaseSigningConfigVersions
+> Task :app:validateSigningStableRelease
+> Task :app:compileStableDebugKotlin
+> Task :app:compileStableReleaseKotlin
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:119:74 'fun add(element: SubtitleData): PersistentSet<SubtitleData>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:122:63 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:125:70 'fun add(element: VideoSkipStamp): PersistentList<VideoSkipStamp>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:129:87 'fun addAll(elements: Collection<SubtitleData>): PersistentSet<SubtitleData>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:133:76 'fun addAll(elements: Collection<Pair<ExtractorLink?, ExtractorUri?>>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:137:83 'fun addAll(elements: Collection<VideoSkipStamp>): PersistentList<VideoSkipStamp>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:161:82 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsGeneralScreen.kt:31:8 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsGeneralScreen.kt:149:44 'fun remove(key: String): PersistentMap<String, String>' is deprecated. Use removing() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsProviders2.kt:7:73 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/settings/extensions/ExtensionsScreen.kt:107:8 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+
+> Task :app:compileStableDebugKotlin
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:119:74 'fun add(element: SubtitleData): PersistentSet<SubtitleData>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:122:63 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:125:70 'fun add(element: VideoSkipStamp): PersistentList<VideoSkipStamp>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:129:87 'fun addAll(elements: Collection<SubtitleData>): PersistentSet<SubtitleData>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:133:76 'fun addAll(elements: Collection<Pair<ExtractorLink?, ExtractorUri?>>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:137:83 'fun addAll(elements: Collection<VideoSkipStamp>): PersistentList<VideoSkipStamp>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:161:82 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsGeneralScreen.kt:31:8 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsGeneralScreen.kt:149:44 'fun remove(key: String): PersistentMap<String, String>' is deprecated. Use removing() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsProviders2.kt:7:73 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/main/java/com/lagradost/cloudstream3/ui/settings/extensions/ExtensionsScreen.kt:107:8 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+
+> Task :app:compressStableReleaseJavaRes FROM-CACHE
+> Task :app:compressStableDebugJavaRes FROM-CACHE
+> Task :app:mergeStableReleaseJavaResource
+> Task :app:compileStableReleaseJavaWithJavac
+> Task :app:compileStableDebugJavaWithJavac
+> Task :app:bundleStableDebugClassesToRuntimeJar
+> Task :app:bundleStableDebugClassesToCompileJar
+
+> Task :app:compileStableDebugUnitTestKotlin
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/test/java/com/lagradost/cloudstream3/utils/TurboDownloadTest.kt:66:43 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/rootfox-tv/rootfox-tv/app/src/test/java/com/lagradost/cloudstream3/utils/TurboDownloadTest.kt:67:41 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+
+> Task :app:compressStableDebugUnitTestJavaRes FROM-CACHE
+> Task :app:extractStableDebugUnitTestJavaRes
+> Task :app:compileStableDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:testStableDebugUnitTest
+> Task :app:dexBuilderStableRelease
+> Task :app:mergeStableReleaseGlobalSynthetics FROM-CACHE
+> Task :app:mergeDexStableRelease
+> Task :app:l8DexDesugarLibStableRelease
+> Task :app:compileStableReleaseArtProfile
+> Task :app:packageStableRelease
+> Task :app:assembleStableRelease
+> Task :app:createStableReleaseApkListingFileRedirect
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798008899276.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/rootfox-tv/rootfox-tv/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 14s
+114 actionable tasks: 65 executed, 49 from cache
+Configuration cache entry stored.

@@ -1,0 +1,73 @@
+07:05:25 "GET /list.m3u HTTP/1.1" 200 -
+07:05:25 "GET /guide.xml HTTP/1.1" 200 -
+07:05:52 "GET /one.m3u8 HTTP/1.1" 200 -
+07:05:52 "GET /one148.ts HTTP/1.1" 200 -
+07:05:52 "GET /one.m3u8 HTTP/1.1" 200 -
+07:05:52 "GET /one149.ts HTTP/1.1" 200 -
+07:05:52 "GET /one150.ts HTTP/1.1" 200 -
+07:05:53 "GET /one.m3u8 HTTP/1.1" 200 -
+07:05:53 "GET /one151.ts HTTP/1.1" 200 -
+07:05:55 "GET /one.m3u8 HTTP/1.1" 200 -
+07:05:55 "GET /one152.ts HTTP/1.1" 200 -
+07:05:57 "GET /one.m3u8 HTTP/1.1" 200 -
+07:05:57 "GET /one153.ts HTTP/1.1" 200 -
+07:05:59 "GET /one.m3u8 HTTP/1.1" 200 -
+07:05:59 "GET /one154.ts HTTP/1.1" 200 -
+07:06:01 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:01 "GET /one155.ts HTTP/1.1" 200 -
+07:06:03 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:03 "GET /one156.ts HTTP/1.1" 200 -
+07:06:05 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:05 "GET /one157.ts HTTP/1.1" 200 -
+07:06:06 "GET /moved HTTP/1.1" 302 -
+07:06:06 "GET /two HTTP/1.1" 200 -
+07:06:06 "GET /moved HTTP/1.1" 302 -
+07:06:06 "GET /two HTTP/1.1" 200 -
+07:06:07 "GET /moved HTTP/1.1" 302 -
+07:06:07 "GET /two HTTP/1.1" 200 -
+07:06:16 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:16 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:16 "GET /one160.ts HTTP/1.1" 200 -
+07:06:16 "GET /one161.ts HTTP/1.1" 200 -
+07:06:16 "GET /one162.ts HTTP/1.1" 200 -
+07:06:17 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:17 "GET /one163.ts HTTP/1.1" 200 -
+07:06:19 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:19 "GET /one164.ts HTTP/1.1" 200 -
+07:06:21 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:21 "GET /one165.ts HTTP/1.1" 200 -
+07:06:23 "GET /one.m3u8 HTTP/1.1" 200 -
+07:06:23 "GET /one166.ts HTTP/1.1" 200 -
+07:06:46 code 404, message File not found
+07:06:46 "GET /missing HTTP/1.1" 404 -
+07:06:46 code 404, message File not found
+07:06:46 "GET /missing HTTP/1.1" 404 -
+07:06:47 code 404, message File not found
+07:06:47 "GET /missing HTTP/1.1" 404 -
+07:06:49 code 404, message File not found
+07:06:49 "GET /missing HTTP/1.1" 404 -
+07:06:49 code 404, message File not found
+07:06:49 "GET /missing HTTP/1.1" 404 -
+07:06:49 code 404, message File not found
+07:06:49 "GET /missing HTTP/1.1" 404 -
+07:06:50 code 404, message File not found
+07:06:50 "GET /missing HTTP/1.1" 404 -
+07:06:52 code 404, message File not found
+07:06:52 "GET /missing HTTP/1.1" 404 -
+07:07:31 "GET /one.m3u8 HTTP/1.1" 200 -
+07:07:31 "GET /one198.ts HTTP/1.1" 200 -
+07:07:31 "GET /one.m3u8 HTTP/1.1" 200 -
+07:07:32 "GET /one199.ts HTTP/1.1" 200 -
+07:07:32 "GET /one200.ts HTTP/1.1" 200 -
+07:07:32 "GET /one.m3u8 HTTP/1.1" 200 -
+07:07:32 "GET /one201.ts HTTP/1.1" 200 -
+07:07:34 "GET /one.m3u8 HTTP/1.1" 200 -
+07:07:34 "GET /one202.ts HTTP/1.1" 200 -
+07:07:36 "GET /one.m3u8 HTTP/1.1" 200 -
+07:07:36 "GET /one203.ts HTTP/1.1" 200 -
+07:07:38 "GET /moved HTTP/1.1" 302 -
+07:07:38 "GET /two HTTP/1.1" 200 -
+07:07:38 "GET /moved HTTP/1.1" 302 -
+07:07:38 "GET /two HTTP/1.1" 200 -
+07:07:38 "GET /moved HTTP/1.1" 302 -
+07:07:38 "GET /two HTTP/1.1" 200 -

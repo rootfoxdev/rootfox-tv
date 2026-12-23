@@ -1,0 +1,14 @@
+Starting: Intent { cmp=dev.rootfox.tv/com.lagradost.cloudstream3.ui.account.AccountSelectActivity2 }
+Status: ok
+LaunchState: COLD
+Activity: dev.rootfox.tv/com.lagradost.cloudstream3.MainActivity
+TotalTime: 2070
+WaitTime: 2075
+Complete
+
+not found: ('Next', 'Done', 'Skip setup', 'Dismiss') ['Add a source', 'There are no sources yet. Add a plugin repository in Extensions to get started.', 'Add a source']
+not found: ('Download button',) ['Turbo downloads', 'Connections per video. More is faster on servers that limit each connection. Lower it if a server starts refusing downloads.', '8', 'Download on Wi-Fi only', 'Pauses on mobile data and carries on when Wi-Fi is back', 'Fox Shield', 'Automatic plugin updates', 'Off: plugins only change when you update them yourself', 'Plain HTTP in Live TV', 'Off: only encrypted channels and playlists work', "Rootfox TV cannot read all your files, install apps or list the apps you have. It has no ads or tracking of its own. Plain HTTP is blocked, unless you allow it for Live TV, and links cannot add a plugin repository without asking you. Plugins are still other people's code, so only add ones you trust.", 'About', 'Welcome screen', 'Shows once after each update', 'Rootfox TV 1.1.0', 'https://github.com/rootfoxdev/rootfox-tv', 'Rootfox TV']
+repo screen: ['Cloudstream providers repository', 'Search', 'Extension languages', 'Movies', 'TV Series', 'Anime', 'Asian Dramas', 'Cartoons', 'Dailymotion', 'v4', '11 kB', 'Watch content from Dailymotion', 'Download', 'InternetArchive', 'v1', '28 kB', 'Watch content from the Internet Archive at archive.org', 'Download', 'Invidious', 'v9', '14 kB', 'Watch content from any invidious instance', 'Download', 'Twitch', 'v2', '15 kB', 'Watch livestreams from Twitch', 'Download', 'Youtube', 'v1', '13 kB', 'Watch Youtube in Cloudstream', 'Download', 'Home', 'Search', 'Live TV', 'Library', 'Settings']
+channels: Search 3 channels Playlists All Favourites Recent News Sport T Test One Morning test card Next: Evening test card Add to favourites T Test Two Sport Add to favourites T Test Three Sport Add to favourites Home Search Live TV Library Settings
+
+SMOKE OK

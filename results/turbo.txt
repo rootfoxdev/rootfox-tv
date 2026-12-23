@@ -1,0 +1,4 @@
+TURBO 1 connections: 5654 ms, 1 sockets opened
+TURBO 3 connections: 1922 ms, 3 sockets opened
+TURBO 8 connections: 986 ms, 8 sockets opened
+TURBO HLS: 6 segments, 1 sockets opened
