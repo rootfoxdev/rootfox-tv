@@ -43,21 +43,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -87,6 +88,7 @@ import com.lagradost.cloudstream4.compose.WhiteFilterChip
 import com.lagradost.cloudstream4.compose.focusOutline
 import com.lagradost.cloudstream4.rememberAppSettings
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 object LiveTvScreen : Screen {
     @Composable
@@ -103,6 +105,9 @@ object LiveTvScreen : Screen {
         var focused by rememberSaveable { mutableStateOf(0) }
         var returnFocus by rememberSaveable { mutableStateOf(false) }
         val channelFocus = remember { FocusRequester() }
+        var inside by remember { mutableStateOf(false) }
+        val inputMode = LocalInputModeManager.current
+        val scope = rememberCoroutineScope()
         // Played as soon as plain HTTP is allowed
         var waiting by remember { mutableStateOf<Int?>(null) }
 
@@ -124,13 +129,12 @@ object LiveTvScreen : Screen {
             Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .focusProperties {
+                .onFocusChanged {
                     // From the side bar straight to the channels, and not to whatever is closest
-                    onEnter = {
-                        if (requestedFocusDirection == FocusDirection.Right && state.channels.isNotEmpty()) {
-                            channelFocus.requestFocus()
-                        }
+                    if (it.hasFocus && !inside && inputMode.inputMode == InputMode.Keyboard && state.channels.isNotEmpty()) {
+                        scope.launch { runCatching { channelFocus.requestFocus() } }
                     }
+                    inside = it.hasFocus
                 }
                 .focusGroup()
         ) {
