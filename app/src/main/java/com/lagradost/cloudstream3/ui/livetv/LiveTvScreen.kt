@@ -43,7 +43,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -88,7 +87,8 @@ import com.lagradost.cloudstream4.compose.WhiteFilterChip
 import com.lagradost.cloudstream4.compose.focusOutline
 import com.lagradost.cloudstream4.rememberAppSettings
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 
 object LiveTvScreen : Screen {
     @Composable
@@ -107,7 +107,16 @@ object LiveTvScreen : Screen {
         val channelFocus = remember { FocusRequester() }
         var inside by remember { mutableStateOf(false) }
         val inputMode = LocalInputModeManager.current
-        val scope = rememberCoroutineScope()
+        // With a remote: from the side bar straight to the channels, and not to whatever is closest. This screen can
+        // also get the focus before the channels are loaded.
+        LaunchedEffect(inside, state.total > 0) {
+            if (!inside || state.total == 0 || inputMode.inputMode != InputMode.Keyboard) return@LaunchedEffect
+            withTimeoutOrNull(2000) {
+                model.state.first { it.channels.isNotEmpty() }
+                delay(100)
+                runCatching { channelFocus.requestFocus() }
+            }
+        }
         // Played as soon as plain HTTP is allowed
         var waiting by remember { mutableStateOf<Int?>(null) }
 
@@ -129,13 +138,7 @@ object LiveTvScreen : Screen {
             Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .onFocusChanged {
-                    // From the side bar straight to the channels, and not to whatever is closest
-                    if (it.hasFocus && !inside && inputMode.inputMode == InputMode.Keyboard && state.channels.isNotEmpty()) {
-                        scope.launch { runCatching { channelFocus.requestFocus() } }
-                    }
-                    inside = it.hasFocus
-                }
+                .onFocusChanged { inside = it.hasFocus }
                 .focusGroup()
         ) {
             TopBar(state, model, onAdd = { showAdd = true }, onPlaylists = { showPlaylists = true })
