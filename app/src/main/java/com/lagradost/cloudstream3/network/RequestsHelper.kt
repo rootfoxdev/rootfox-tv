@@ -4,17 +4,23 @@ import android.content.Context
 import androidx.preference.PreferenceManager
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.USER_AGENT
+import com.lagradost.cloudstream3.app
+import com.lagradost.cloudstream3.downloadApp
 import com.lagradost.cloudstream3.mvvm.safe
 import com.lagradost.nicehttp.Requests
 import com.lagradost.nicehttp.ignoreAllSSLErrors
 import okhttp3.Cache
+import okhttp3.ConnectionPool
+import okhttp3.Dispatcher
 import okhttp3.Headers
 import okhttp3.Headers.Companion.toHeaders
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
 import org.conscrypt.Conscrypt
 import java.io.File
 import java.io.IOException
 import java.security.Security
+import java.util.concurrent.TimeUnit
 
 // Backwards compatible constructor, mark as deprecated later
 fun Requests.initClient(context: Context) {
@@ -24,6 +30,8 @@ fun Requests.initClient(context: Context) {
 /** Only use ignoreSSL if you know what you are doing*/
 fun Requests.initClient(context: Context, ignoreSSL: Boolean = false) {
     this.baseClient = buildDefaultClient(context, ignoreSSL)
+    // Keep the downloader on the same DNS settings
+    if (!ignoreSSL && this === app) downloadApp.baseClient = buildDownloadClient(this.baseClient)
 }
 
 
@@ -81,6 +89,22 @@ fun buildDefaultClient(context: Context, ignoreSSL: Boolean = false): OkHttpClie
         .build()
     return baseClient
 }
+
+/**
+ * Client for file downloads. HTTP/1.1 only, because HTTP/2 puts every request on a single connection,
+ * and servers that limit the speed do it per connection.
+ * */
+fun buildDownloadClient(base: OkHttpClient): OkHttpClient = base.newBuilder()
+    .protocols(listOf(Protocol.HTTP_1_1))
+    .connectionPool(ConnectionPool(32, 1, TimeUnit.MINUTES))
+    .dispatcher(Dispatcher().apply {
+        maxRequests = 128
+        maxRequestsPerHost = 64
+    })
+    .cache(null) // Videos should never pass through the http cache
+    .connectTimeout(15, TimeUnit.SECONDS)
+    .readTimeout(30, TimeUnit.SECONDS)
+    .build()
 
 private val DEFAULT_HEADERS = mapOf("user-agent" to USER_AGENT)
 

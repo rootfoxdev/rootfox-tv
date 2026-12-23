@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#3d50fa</color>
+    <color name="colorPrimary">#D7262E</color>
     <color name="colorPrimarySecond">@color/colorPrimary</color>
     <color name="colorSearch">#303135</color> <!--#3444D1 @color/itemBackground-->
     <color name="colorOngoing">#F53B66</color> <!--FF8181-->
-    <color name="colorPrimaryDark">#3700B3</color>
-    <color name="colorAccent">#3b65f5</color> <!-- 818fff-->
+    <color name="colorPrimaryDark">#8E1219</color>
+    <color name="colorAccent">#FF4B52</color> <!-- 818fff-->
 
     <color name="primaryGrayBackground">#2B2C30</color> <!--0f0f10 0E0E10 303135 2B2C30-->
     <color name="primaryBlackBackground">#111111</color> <!--1C1C20 191a1f 19181E 202125 1C1C20-->
@@ -29,14 +29,14 @@
 
     <color name="progressBackgroundColor">#1AFFFFFF</color>
 
-    <color name="dubColorText">#121950</color> <!--3b65f5 f18c82 8294F1-->
+    <color name="dubColorText">#0E0F14</color> <!--3b65f5 f18c82 8294F1-->
     <color name="amoledModeLight">#121213</color>
 
-    <color name="dubColorBg">#3B65F5</color>
+    <color name="dubColorBg">#F3EDE0</color>
     <color name="subColorText">#571711</color> <!--F53B66 FA3D79-->
     <color name="subColorBg">#F53B66</color>
-    <color name="typeColorText">#BEC8FF</color>
-    <color name="typeColorBg">#3700B3</color>
+    <color name="typeColorText">#F3EDE0</color>
+    <color name="typeColorBg">#8E1219</color>
 
     <!--
     <color name="ratingColor">#4C3115</color>
@@ -61,6 +61,14 @@
     <!-- <color name="freeStorageColor">?attr/grayTextColor</color> #676767-->
 
     <!--Light Mode -->
+    <!-- Rootfox: near-black, fox red, bone -->
+    <color name="RootfoxPrimaryGrayBackground">#1A1C23</color>
+    <color name="RootfoxBlackBackground">#0E0F14</color>
+    <color name="RootfoxIconGrayBackground">#14161C</color>
+    <color name="RootfoxItemBackground">#1F222B</color>
+    <color name="RootfoxTextColor">#F3EDE0</color>
+    <color name="RootfoxGrayTextColor">#A7A299</color>
+
     <color name="lightPrimaryGrayBackground">#f1f1f1</color>
     <color name="lightBitDarkerGrayBackground">#fff</color>
     <color name="lightGrayBackground">#eeeeee</color>

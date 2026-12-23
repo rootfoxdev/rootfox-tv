@@ -871,7 +871,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                             .setTitle(R.string.download_all)
                             .setMessage(rangeMessage)
                             .setPositiveButton(R.string.yes) { _, _ ->
-                                requirePathForActions(episodes.value.map { ACTION_DOWNLOAD_EPISODE to it })
+                                requirePathForActions(episodes.value.map { ACTION_DOWNLOAD_EPISODE_BUILT_IN to it })
                             }
                             .setNegativeButton(R.string.cancel) { _, _ -> }.show()
                     }

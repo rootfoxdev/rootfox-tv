@@ -7,6 +7,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.annotation.MainThread
 import androidx.appcompat.app.AlertDialog
+import androidx.preference.PreferenceManager
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -52,6 +53,7 @@ import com.lagradost.cloudstream3.TvType
 import com.lagradost.cloudstream3.VPNStatus
 import com.lagradost.cloudstream3.actions.AlwaysAskAction
 import com.lagradost.cloudstream3.actions.VideoClickActionHolder
+import com.lagradost.cloudstream3.actions.temp.OneDmPackage
 import com.lagradost.cloudstream3.amap
 import com.lagradost.cloudstream3.isEpisodeBased
 import com.lagradost.cloudstream3.isLiveStream
@@ -1473,6 +1475,54 @@ class ResultViewModel2 : ViewModel() {
             }
 
             ACTION_DOWNLOAD_EPISODE -> {
+                val ctx = activity
+                val handler = if (ctx != null && OneDmPackage.isInstalled(ctx)) {
+                    PreferenceManager.getDefaultSharedPreferences(ctx)
+                        .getInt("rootfox_download_handler", 0)
+                } else 0
+
+                when (handler) {
+                    1 -> handleEpisodeClickEvent(click.copy(action = ACTION_DOWNLOAD_EPISODE_1DM))
+                    2 -> postPopup(
+                        txt(R.string.fox_download_handler),
+                        listOf(
+                            txt(R.string.fox_download_built_in) to ACTION_DOWNLOAD_EPISODE_BUILT_IN,
+                            txt(R.string.fox_download_with_1dm) to ACTION_DOWNLOAD_EPISODE_1DM,
+                        )
+                    ) { result ->
+                        handleEpisodeClickEvent(click.copy(action = result ?: return@postPopup))
+                    }
+
+                    else -> handleEpisodeClickEvent(
+                        click.copy(action = ACTION_DOWNLOAD_EPISODE_BUILT_IN)
+                    )
+                }
+            }
+
+            ACTION_DOWNLOAD_EPISODE_1DM -> {
+                val response = currentResponse ?: return
+                acquireSingleLink(
+                    click.data,
+                    OneDmPackage.supportedTypes,
+                    txt(R.string.fox_download_with_1dm)
+                ) { (result, index) ->
+                    ioSafe {
+                        try {
+                            val ctx = activity ?: return@ioSafe
+                            OneDmPackage.send(
+                                ctx,
+                                result.links[index],
+                                OneDmPackage.fileName(ctx, response.name, click.data)
+                            )
+                        } catch (t: Throwable) {
+                            logError(t)
+                            showToast(R.string.fox_1dm_missing, Toast.LENGTH_LONG)
+                        }
+                    }
+                }
+            }
+
+            ACTION_DOWNLOAD_EPISODE_BUILT_IN -> {
                 val response = currentResponse ?: return
                 DownloadQueueManager.addToQueue(
                     DownloadObjects.DownloadQueueItem(

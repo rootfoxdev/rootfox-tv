@@ -530,15 +530,28 @@ object AppContextUtils {
                 url,
                 repo.description
             )
-            RepositoryManager.addRepository(data)
-            main {
-                showToast(
-                    getString(R.string.player_loaded_subtitles, repo.name),
-                    Toast.LENGTH_LONG
-                )
+            // Links and web pages can call this, so a repository is only saved after a yes
+            runOnUiThread {
+                AlertDialog.Builder(this@loadRepository).apply {
+                    setTitle(R.string.fox_repo_confirm_title)
+                    setMessage(getString(R.string.fox_repo_confirm_message, repo.name, url))
+                    setPositiveButton(R.string.add_repository) { _, _ ->
+                        ioSafe {
+                            RepositoryManager.addRepository(data)
+                            main {
+                                showToast(
+                                    getString(R.string.player_loaded_subtitles, repo.name),
+                                    Toast.LENGTH_LONG
+                                )
+                            }
+                            afterRepositoryLoadedEvent.invoke(true)
+                            addRepositoryDialog(data)
+                        }
+                    }
+                    setNegativeButton(R.string.cancel, null)
+                    show().setDefaultFocus(DialogInterface.BUTTON_NEGATIVE)
+                }
             }
-            afterRepositoryLoadedEvent.invoke(true)
-            addRepositoryDialog(data)
         }
     }
 

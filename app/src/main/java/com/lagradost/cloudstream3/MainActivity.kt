@@ -293,6 +293,20 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 fun safeURI(uri: String) = safe { URI(uri) }
 
                 if (str != null && this != null) {
+                    // Home screen shortcuts, res/xml/shortcuts.xml
+                    if (str.startsWith("rootfox:")) {
+                        val destination = when (str.removePrefix("rootfox:")) {
+                            "search" -> R.id.navigation_search
+                            "downloads" -> R.id.navigation_downloads
+                            "library" -> R.id.navigation_library
+                            else -> return false
+                        }
+                        activity?.findViewById<BottomNavigationView>(R.id.nav_view)?.selectedItemId =
+                            destination
+                        activity?.findViewById<NavigationRailView>(R.id.nav_rail_view)?.selectedItemId =
+                            destination
+                        return true
+                    }
                     if (str.startsWith("https://cs.repo")) {
                         val realUrl = "https://" + str.substringAfter("?")
                         println("Repository url: $realUrl")
@@ -1373,7 +1387,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 ioSafe {
                     if (settingsManager.getBoolean(
                             getString(R.string.auto_update_plugins_key),
-                            true
+                            false // Rootfox: new plugin code is never pulled in silently
                         )
                     ) {
                         PluginManager.___DO_NOT_CALL_FROM_A_PLUGIN_updateAllOnlinePluginsAndLoadThem(

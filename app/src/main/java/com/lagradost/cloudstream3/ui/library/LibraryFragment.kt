@@ -200,7 +200,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
             toggleRandomButton =
                 settingsManager.getBoolean(
                     getString(R.string.random_button_key),
-                    false
+                    true
                 )
             binding.libraryRandom.visibility = View.GONE
             binding.libraryRandomButtonTv.visibility = View.GONE

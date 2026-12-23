@@ -3,7 +3,7 @@ package com.lagradost.cloudstream4.theme
 import androidx.compose.ui.graphics.Color
 
 enum class CloudStreamPrimaryColor(val color: Color) {
-    NORMAL(Color(0xFF3D50FA)),
+    NORMAL(Color(0xFFD7262E)),
     BLUE(Color(0xFF5664B7)),
     PURPLE(Color(0xFF6200EA)),
     GREEN(Color(0xFF00BFA5)),
@@ -30,8 +30,8 @@ enum class CloudStreamPrimaryColor(val color: Color) {
 
 internal object CloudStreamPalette {
     // Default dark (AppTheme / Black)
-    val Primary = Color(0xFF3D50FA)
-    val PrimaryDark = Color(0xFF3700B3)
+    val Primary = Color(0xFFD7262E)
+    val PrimaryDark = Color(0xFF8E1219)
     val Ongoing = Color(0xFFF53B66)
 
     val DarkPrimaryGrayBg = Color(0xFF2B2C30)
@@ -41,6 +41,14 @@ internal object CloudStreamPalette {
     val DarkText = Color(0xFFE9EAEE)
     val DarkGrayText = Color(0xFF9BA0A4)
     val DarkIcon = Color(0xFF9BA0A6)
+
+    // Rootfox
+    val FoxPrimaryGrayBg = Color(0xFF1A1C23)
+    val FoxBlackBg = Color(0xFF0E0F14)
+    val FoxIconGrayBg = Color(0xFF14161C)
+    val FoxBoxItemBg = Color(0xFF1F222B)
+    val FoxText = Color(0xFFF3EDE0)
+    val FoxGrayText = Color(0xFFA7A299)
 
     // Amoled
     val AmoledBlack = Color(0xFF000000)

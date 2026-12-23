@@ -85,6 +85,15 @@ android {
     }
 
     signingConfigs {
+        val rootfoxKeystore = System.getenv("ROOTFOX_KEYSTORE")?.let { File(it) }
+        if (rootfoxKeystore?.exists() == true) {
+            create("rootfox") {
+                storeFile = rootfoxKeystore
+                storePassword = System.getenv("ROOTFOX_KEYSTORE_PASSWORD")
+                keyAlias = "rootfox"
+                keyPassword = System.getenv("ROOTFOX_KEYSTORE_PASSWORD")
+            }
+        }
         // We just use SIGNING_KEY_ALIAS here since it won't change
         // so won't kill the configuration cache.
         if (System.getenv("SIGNING_KEY_ALIAS") != null) {
@@ -103,11 +112,14 @@ android {
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.lagradost.cloudstream3"
+        applicationId = "dev.rootfox.tv"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = libs.versions.versionCode.get().toInt()
-        versionName = libs.versions.versionName.get()
+        // Rootfox TV versions itself by build number, see .github/workflows/build.yml
+        val foxBuild = System.getenv("ROOTFOX_BUILD")?.toIntOrNull() ?: 0
+        versionCode = 1000 + foxBuild
+        versionName = "1.0.$foxBuild"
+        buildConfigField("String", "UPSTREAM_VERSION", "\"${libs.versions.versionName.get()}\"")
 
         manifestPlaceholders["target_sdk_version"] = libs.versions.targetSdk.get()
 
@@ -147,6 +159,8 @@ android {
             isDebuggable = false
             isMinifyEnabled = false
             isShrinkResources = false
+            // Signed with the Rootfox key in CI. Without it the build is debug signed, for testing only.
+            signingConfig = signingConfigs.findByName("rootfox") ?: signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

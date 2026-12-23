@@ -58,6 +58,10 @@ const val ACTION_CLICK_DEFAULT = 11
 const val ACTION_SHOW_TOAST = 12
 const val ACTION_SHOW_DESCRIPTION = 15
 
+/** Always the built-in downloader, used for whole seasons and when the user picked it */
+const val ACTION_DOWNLOAD_EPISODE_BUILT_IN = 100
+const val ACTION_DOWNLOAD_EPISODE_1DM = 101
+
 const val ACTION_DOWNLOAD_EPISODE_SUBTITLE = 13
 const val ACTION_DOWNLOAD_EPISODE_SUBTITLE_MIRROR = 14
 

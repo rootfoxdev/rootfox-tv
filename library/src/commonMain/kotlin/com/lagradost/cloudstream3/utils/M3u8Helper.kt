@@ -2,7 +2,9 @@ package com.lagradost.cloudstream3.utils
 
 import com.lagradost.api.Log
 import com.lagradost.cloudstream3.ErrorLoadingException
+import com.lagradost.cloudstream3.InternalAPI
 import com.lagradost.cloudstream3.app
+import com.lagradost.cloudstream3.downloadApp
 import dev.whyoleg.cryptography.CryptographyProvider
 import dev.whyoleg.cryptography.DelicateCryptographyApi
 import dev.whyoleg.cryptography.algorithms.AES
@@ -136,7 +138,7 @@ object M3u8Helper2 {
         returnThis: Boolean = true
     ): List<M3u8Helper.M3u8Stream> {
         val list = mutableListOf<M3u8Helper.M3u8Stream>()
-        val response = app.get(m3u8.streamUrl, headers = m3u8.headers, verify = false).text
+        val response = app.get(m3u8.streamUrl, headers = m3u8.headers, verify = true).text
         val parsed = HlsPlaylistParser.parse(m3u8.streamUrl, response)
 
         var anyFound = false
@@ -237,7 +239,11 @@ object M3u8Helper2 {
             if (index < 0 || index >= size) throw IllegalArgumentException("index must be in the bounds of the ts")
             val ts = allTsLinks[index]
 
-            val tsResponse = app.get(ts.url, headers = headers, verify = false)
+            // Certificates are checked. This also lets segments share a connection, as skipping
+            // the check makes a new TLS setup, and so a new connection, for every segment
+            @OptIn(InternalAPI::class)
+            val tsResponse = downloadApp.get(ts.url, headers = headers)
+            if (!tsResponse.isSuccessful) throw ErrorLoadingException("HTTP ${tsResponse.code}")
             val body = tsResponse.body
             val tsData = body.bytes()
             body.close()
@@ -274,7 +280,7 @@ object M3u8Helper2 {
             app.get(
                 playlistStream.streamUrl,
                 headers = playlistStream.headers,
-                verify = false
+                verify = true
             ).text
 
         val parsed = HlsPlaylistParser.parse(playlistStream.streamUrl, playlistResponse)
@@ -333,7 +339,7 @@ object M3u8Helper2 {
 
             encryptionIv = match[3].encodeToByteArray()
             val encryptionKeyResponse =
-                app.get(encryptionUrl, headers = playlistStream.headers, verify = false)
+                app.get(encryptionUrl, headers = playlistStream.headers, verify = true)
             val body = encryptionKeyResponse.body
             encryptionData = body.bytes()
             body.close()

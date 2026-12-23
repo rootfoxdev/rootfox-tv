@@ -27,8 +27,8 @@
     <string name="new_update_format" formatted="true">New update found!\n%1$s -&gt; %2$s</string>
     <string name="filler" formatted="true">Filler</string>
     <string name="duration_format" formatted="true">%d min</string>
-    <string name="app_name">CloudStream</string>
-    <string name="play_with_app_name">Play with CloudStream</string>
+    <string name="app_name">Rootfox TV</string>
+    <string name="play_with_app_name">Play with Rootfox TV</string>
     <string name="title_home">Home</string>
     <string name="title_search">Search</string>
     <string name="title_downloads">Downloads</string>
@@ -391,8 +391,8 @@
     <string name="category_general">General</string>
     <string name="tv_layout_clock_settings">Show real time clock</string>
     <string name="tv_layout_clock_settings_des">Show a real time clock at the top of the screen. Applies to the homepage and player</string>
-    <string name="random_button_settings">Random Button</string>
-    <string name="random_button_settings_desc">Show random button on Homepage and Library</string>
+    <string name="random_button_settings">Fox Pick button</string>
+    <string name="random_button_settings_desc">Picks something for you on Home and in the Library</string>
     <string name="provider_lang_settings">Extension languages</string>
     <string name="app_layout">App Layout</string>
     <string name="preferred_media_settings">Preferred media</string>
@@ -470,7 +470,7 @@
     <string name="actor_supporting">Supporting</string>
     <string name="actor_background">Background</string>
     <string name="home_source">Source</string>
-    <string name="home_random">Random</string>
+    <string name="home_random">Fox Pick</string>
     <string name="coming_soon">Coming soon…</string>
     <string name="quality_cam">Cam</string>
     <string name="quality_cam_rip">CamRip</string>
@@ -538,13 +538,13 @@
     <string name="plugins_disabled" formatted="true">Disabled: %d</string>
     <string name="plugins_not_downloaded" formatted="true">Not downloaded: %d</string>
     <string name="plugins_updated" formatted="true">Updated %d plugins</string>
-    <string name="blank_repo_message">CloudStream has no sites installed by default. You need to install the sites from repositories.
+    <string name="blank_repo_message">Rootfox TV has no sites installed by default. You need to install the sites from repositories.
 \n
 \nJoin our Discord or search online.</string>
     <string name="view_public_repositories_button">View community repositories</string>
     <string name="view_public_repositories_button_short">Public list</string>
     <string name="uppercase_all_subtitles">Uppercase all subtitles</string>
-    <string name="download_all_plugins_from_repo">Warning: CloudStream does not take any responsibility for using third-party extensions and does not provide any support for them!</string>
+    <string name="download_all_plugins_from_repo">Warning: Rootfox TV does not take any responsibility for using third-party extensions and does not provide any support for them!</string>
     <string name="single_plugin_disabled" formatted="true">%s (Disabled)</string>
     <string name="tracks">Tracks</string>
     <string name="compressor">Compressor</string>
@@ -610,11 +610,11 @@
     <string name="open_downloaded_repo">Open repository</string>
     <string name="battery_dialog_title">Disable Battery optimization</string>
     <string name="battery_dialog_message">To ensure uninterrupted downloads and notifications for subscribed
-        TV shows, CloudStream needs permission to run in background. By pressing "OK", you\'ll be shown a request dialog.
+        TV shows, Rootfox TV needs permission to run in background. By pressing "OK", you\'ll be shown a request dialog.
         Please press \'Allow\'.\n\nPlease note, this permission does not mean CS3 will drain your battery. It will only operate in the background when necessary, such as
         when receiving notifications or downloading videos from official extensions.</string>
     <string name="app_unrestricted_toast">App battery usage is already set to unrestricted</string>
-    <string name="app_info_intent_error">Unable to open CloudStream\'s App info.</string>
+    <string name="app_info_intent_error">Unable to open Rootfox TV\'s App info.</string>
     <string name="update_notification_downloading">Downloading app update…</string>
     <string name="update_notification_installing">Installing app update…</string>
     <string name="update_notification_failed">Could not install the new version of the app</string>
@@ -724,13 +724,13 @@
     <string name="favorite">Favorite</string>
     <string name="unfavorite">Unfavorite</string>
     <!-- For Biometrics -->
-    <string name="biometric_authentication_title">Unlock CloudStream</string>
+    <string name="biometric_authentication_title">Unlock Rootfox TV</string>
     <string name="biometric_setting">Lock with Biometrics</string>
     <string name="password_pin_authentication_title">Password/PIN Authentication</string>
     <string name="biometric_unsupported">Biometric authentication is not supported on this device</string>
     <string name="biometric_setting_summary">Unlock the app with Fingerprint, Face ID, PIN, Pattern and Password.</string>
     <string name="biometric_prompt_description">After a few failed attempts, the prompt will close. Simply restart the app to try again.</string>
-    <string name="biometric_warning">Your CloudStream data has been backed up now. Although the possibility of this is very low, all devices can behave differently. In the rare case, that you get locked out from accessing the app, clear the app data completely and restore from a backup. We are very sorry for any inconvenience arising from this.</string>
+    <string name="biometric_warning">Your Rootfox TV data has been backed up now. Although the possibility of this is very low, all devices can behave differently. In the rare case, that you get locked out from accessing the app, clear the app data completely and restore from a backup. We are very sorry for any inconvenience arising from this.</string>
     <string name="reset_btn">Reset</string>
     <string name="cs3wiki">CloudStream Wiki</string>
     <string name="device_pin_url_message">Visit <b>%s</b> on your smartphone or computer and enter the above code</string>
@@ -833,4 +833,23 @@
     <string name="installed_plugins">Installed plugins</string>
     <string name="tunneled_playback">Tunneled playback</string>
     <string name="tunneled_playback_desc">Tunneled playback may improve stuttering on 4k videos, but may also cause playback issues on unsupported devices</string>
+
+    <!-- Rootfox TV -->
+    <string name="fox_download_handler">Download button</string>
+    <string name="fox_download_built_in">Built-in downloader</string>
+    <string name="fox_download_with_1dm">Download with 1DM</string>
+    <string name="fox_download_ask">Ask every time</string>
+    <string name="fox_1dm_missing">Could not open 1DM. Check that it is installed.</string>
+    <string name="fox_turbo">Turbo downloads</string>
+    <string name="fox_turbo_des">Connections per video. More is faster on servers that limit each connection. Lower it if a server starts refusing downloads.</string>
+    <string name="fox_wifi_only">Download on Wi-Fi only</string>
+    <string name="fox_wifi_only_des">Pauses on mobile data and carries on when Wi-Fi is back</string>
+    <string name="fox_waiting_for_wifi">Waiting for Wi-Fi</string>
+    <string name="fox_shield">Fox Shield</string>
+    <string name="fox_plugin_updates_des">Off: plugins only change when you update them yourself</string>
+    <string name="fox_shield_info">Rootfox TV cannot read all your files, install apps or list the apps you have. It has no ads or tracking of its own. Plain HTTP is blocked and links cannot add a plugin repository without asking you. Plugins are still other people\'s code, so only add ones you trust.</string>
+    <string name="fox_repo_confirm_title">Add plugin repository?</string>
+    <string name="fox_repo_confirm_message">%1$s\n%2$s\n\nPlugins from this repository run inside Rootfox TV. Only add it if you trust the source.</string>
+    <string name="fox_about">About</string>
+    <string name="fox_credit">Built on CloudStream %s (GPL-3.0)</string>
 </resources>

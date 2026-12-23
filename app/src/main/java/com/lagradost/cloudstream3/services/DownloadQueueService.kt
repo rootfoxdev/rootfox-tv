@@ -6,12 +6,18 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import android.os.Build
 import android.os.Build.VERSION.SDK_INT
 import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.PendingIntentCompat
+import androidx.preference.PreferenceManager
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.removeKey
 import com.lagradost.cloudstream3.MainActivity
 import com.lagradost.cloudstream3.MainActivity.Companion.lastError
@@ -23,6 +29,7 @@ import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.mvvm.safe
 import com.lagradost.cloudstream3.plugins.PluginManager
 import com.lagradost.cloudstream3.utils.AppContextUtils.createNotificationChannel
+import com.lagradost.cloudstream3.utils.AppContextUtils.isUsingMobileData
 import com.lagradost.cloudstream3.utils.Coroutines.ioSafe
 import com.lagradost.cloudstream3.utils.UIHelper.colorFromAttribute
 import com.lagradost.cloudstream3.utils.downloader.DownloadQueueManager
@@ -44,6 +51,16 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.system.measureTimeMillis
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+
+private fun ConnectivityManager.registerDefaultNetworkCallbackCompat(
+    callback: ConnectivityManager.NetworkCallback
+) {
+    if (SDK_INT >= Build.VERSION_CODES.N) {
+        registerDefaultNetworkCallback(callback)
+    } else {
+        registerNetworkCallback(NetworkRequest.Builder().build(), callback)
+    }
+}
 
 class DownloadQueueService : Service() {
     companion object {
@@ -81,6 +98,43 @@ class DownloadQueueService : Service() {
     }
 
 
+    /** Bumped when the network changes, so a queue that waits for Wi-Fi gets another look */
+    private val networkTick = MutableStateFlow(0)
+
+    /** Downloads this service paused because Wi-Fi went away, so only those are resumed */
+    private val pausedForWifi = mutableSetOf<Int>()
+
+    private val networkCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) =
+            networkTick.update { it + 1 }
+
+        override fun onLost(network: Network) = networkTick.update { it + 1 }
+    }
+
+    /** Pauses or resumes the running downloads to follow the Wi-Fi only setting.
+     * @return true if downloads have to wait */
+    private fun applyWifiOnly(context: Context, running: Set<Int>): Boolean {
+        val mustWait = PreferenceManager.getDefaultSharedPreferences(context)
+            .getBoolean("rootfox_wifi_only", false) && context.isUsingMobileData()
+
+        if (mustWait) {
+            running.filter {
+                VideoDownloadManager.downloadStatus[it] == VideoDownloadManager.DownloadType.IsDownloading
+            }.forEach { id ->
+                pausedForWifi += id
+                downloadEvent(id to VideoDownloadManager.DownloadActionType.Pause)
+            }
+        } else if (pausedForWifi.isNotEmpty()) {
+            pausedForWifi.toList().filter {
+                VideoDownloadManager.downloadStatus[it] == VideoDownloadManager.DownloadType.IsPaused
+            }.forEach { id ->
+                downloadEvent(id to VideoDownloadManager.DownloadActionType.Resume)
+            }
+            pausedForWifi.clear()
+        }
+        return mustWait
+    }
+
     private val baseNotification by lazy {
         val intent = Intent(this, MainActivity::class.java)
         val pendingIntent =
@@ -106,7 +160,12 @@ class DownloadQueueService : Service() {
     }
 
 
-    private fun updateNotification(context: Context, downloads: Int, queued: Int) {
+    private fun updateNotification(
+        context: Context,
+        downloads: Int,
+        queued: Int,
+        waitingForWifi: Boolean
+    ) {
         if (context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
             != PackageManager.PERMISSION_GRANTED
         ) return
@@ -117,7 +176,9 @@ class DownloadQueueService : Service() {
             resources.getQuantityString(R.plurals.downloads_queued, queued).format(queued)
 
         val newNotification = baseNotification
-            .setContentText(activeDownloads)
+            .setContentText(
+                if (waitingForWifi) getString(R.string.fox_waiting_for_wifi) else activeDownloads
+            )
             .setSubText(activeQueue)
             .build()
 
@@ -163,6 +224,10 @@ class DownloadQueueService : Service() {
         }
 
         downloadEvent += downloadEventListener
+        safe {
+            getSystemService(ConnectivityManager::class.java)
+                ?.registerDefaultNetworkCallbackCompat(networkCallback)
+        }
 
         val queueJob = ioSafe {
             // Ensure this is up to date to prevent race conditions with MainActivity launches
@@ -187,6 +252,7 @@ class DownloadQueueService : Service() {
             debugAssert({ timeTaken == null }, { "Downloader startup should not time out" })
 
             totalDownloadFlow
+                .combine(networkTick) { state, _ -> state }
                 .debounce { (instances, queue) ->
                     // Filter away incorrect transient queue states.
                     // For example when we pop the queue and add a download instance there exists a transient state where
@@ -211,7 +277,9 @@ class DownloadQueueService : Service() {
                         currentInstances.filterNot { it.isCompleted || it.isFailed || it.isCancelled }
                     }
 
-                    val maxDownloads = VideoDownloadManager.maxConcurrentDownloads(context)
+                    val waitForWifi = applyWifiOnly(context, currentDownloads)
+                    val maxDownloads =
+                        if (waitForWifi) 0 else VideoDownloadManager.maxConcurrentDownloads(context)
                     val currentInstanceCount = newInstances.size
 
                     val newDownloads = minOf(
@@ -243,7 +311,12 @@ class DownloadQueueService : Service() {
                     // Just the queue
                     val currentVisualQueue = queue.size
 
-                    updateNotification(context, currentVisualDownloads, currentVisualQueue)
+                    updateNotification(
+                        context,
+                        currentVisualDownloads,
+                        currentVisualQueue,
+                        waitForWifi
+                    )
                 }
         }
 
@@ -261,6 +334,10 @@ class DownloadQueueService : Service() {
     override fun onDestroy() {
         Log.d(TAG, "Download queue service stopped.")
         downloadEvent -= downloadEventListener
+        safe {
+            getSystemService(ConnectivityManager::class.java)
+                ?.unregisterNetworkCallback(networkCallback)
+        }
         isRunning = false
         super.onDestroy()
     }

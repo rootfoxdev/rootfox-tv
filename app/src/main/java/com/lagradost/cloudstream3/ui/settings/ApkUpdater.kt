@@ -9,6 +9,7 @@ import android.content.pm.PackageInstaller
 import android.os.Build
 import androidx.core.content.FileProvider
 import com.lagradost.cloudstream3.BuildConfig
+import com.lagradost.cloudstream3.CloudStreamApp
 import com.lagradost.cloudstream3.CommonActivity
 import com.lagradost.cloudstream3.ErrorLoadingException
 import com.lagradost.cloudstream3.MainActivity.Companion.deleteFileOnExit
@@ -30,6 +31,7 @@ import java.security.MessageDigest
 
 object ApkUpdater : AppUpdater {
     private const val APP_UPDATE_NAME = "CloudStream"
+    private val INSTALL_IN_APP = false
     private const val APP_UPDATE_SUFFIX = "apk"
 
     @Throws
@@ -41,6 +43,13 @@ object ApkUpdater : AppUpdater {
     ) {
         val activity = CommonActivity.activity ?: throw ErrorLoadingException("No activity found")
         clearOldFiles(activity)
+
+        // Rootfox TV has no permission to install apps, so the browser downloads the update
+        // and Android asks before installing it
+        if (!INSTALL_IN_APP) {
+            CloudStreamApp.openBrowser(url)
+            return
+        }
 
         val request = app.get(url)
         val length = request.size

@@ -1,0 +1,64 @@
+"""Starts the app on an emulator, walks through the main screens and saves a screenshot of each."""
+import re, subprocess, sys, time, pathlib
+import xml.etree.ElementTree as ET
+
+out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
+PKG = "dev.rootfox.tv"
+START = f"{PKG}/com.lagradost.cloudstream3.ui.account.AccountSelectActivity2"
+
+def adb(*args, binary=False):
+    r = subprocess.run(["adb", *args], capture_output=True, timeout=120)
+    return r.stdout if binary else r.stdout.decode(errors="replace")
+
+def shot(name):
+    (out / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
+
+def nodes():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    try:
+        return list(ET.fromstring(adb("shell", "cat", "/sdcard/ui.xml")).iter("node"))
+    except ET.ParseError:
+        return []
+
+def tap(*texts, wait=2.0):
+    for n in nodes():
+        label = n.get("text") or n.get("content-desc") or ""
+        if label.lower() in [t.lower() for t in texts]:
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds")))
+            adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+            time.sleep(wait)
+            return True
+    print("not found:", texts, [n.get("text") for n in nodes() if n.get("text")][:25])
+    return False
+
+def alive(step):
+    if not adb("shell", "pidof", PKG).strip():
+        print(adb("logcat", "-d", "-b", "crash"))
+        sys.exit(f"app is not running after: {step}")
+
+adb("logcat", "-c")
+adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
+print(adb("shell", "am", "start", "-W", "-n", START))
+time.sleep(12); shot("01_first_start"); alive("start")
+for i in range(8):
+    if not tap("Next", "Skip setup", "Skip", "Finish", "OK", "Dismiss"): break
+    shot(f"02_setup_{i}"); alive("setup")
+time.sleep(2); shot("03_home")
+for name in ("search", "downloads", "library"):
+    adb("shell", "am", "start", "-n", START, "-a", "android.intent.action.VIEW", "-d", f"rootfox:{name}")
+    time.sleep(5); shot(f"04_{name}"); alive(name)
+if tap("Settings"):
+    shot("05_settings"); alive("settings")
+    if tap("Rootfox TV"):
+        shot("06_rootfox_settings")
+        tap("Download button"); shot("07_download_handler"); adb("shell", "input", "keyevent", "4"); time.sleep(1)
+        alive("rootfox settings")
+adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d",
+    "cloudstreamrepo://raw.githubusercontent.com/recloudstream/extensions/master/repo.json", PKG)
+time.sleep(10); shot("08_repo_confirm"); alive("repo link")
+adb("shell", "input", "keyevent", "3"); time.sleep(2); shot("09_launcher")
+crash = adb("logcat", "-d", "-b", "crash")
+(out / "logcat.txt").write_text(adb("logcat", "-d", "*:W")[-400000:])
+print(crash)
+if PKG in crash: sys.exit("the app crashed")
+print("SMOKE OK")

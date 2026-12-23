@@ -31,6 +31,13 @@ var app = Requests(responseParser = jsonResponseParser).apply {
     defaultHeaders = mapOf("user-agent" to USER_AGENT)
 }
 
+/** Networking helper for file downloads only, tuned for many connections to the same server.
+ * This helper performs SSL checks. */
+@InternalAPI
+var downloadApp = Requests(responseParser = jsonResponseParser).apply {
+    defaultHeaders = mapOf("user-agent" to USER_AGENT)
+}
+
 /** Same as the default app networking helper, but this instance ignores SSL certificates.
  * This should NEVER be used for sensitive networking operations such as logins. Only use this when required. */
 @UnsafeSSL

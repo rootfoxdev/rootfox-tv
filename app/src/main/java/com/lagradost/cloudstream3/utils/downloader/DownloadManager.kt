@@ -29,7 +29,7 @@ import com.lagradost.cloudstream3.IDownloadableMinimum
 import com.lagradost.cloudstream3.MainActivity
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.TvType
-import com.lagradost.cloudstream3.app
+import com.lagradost.cloudstream3.downloadApp
 import com.lagradost.cloudstream3.mvvm.launchSafe
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.mvvm.safe
@@ -112,11 +112,16 @@ const val DOWNLOAD_CHANNEL_DESCRIPT = "The download notification channel"
 object VideoDownloadManager {
     fun maxConcurrentDownloads(context: Context): Int =
         PreferenceManager.getDefaultSharedPreferences(context)
-            ?.getInt(context.getString(R.string.download_parallel_key), 3) ?: 3
+            ?.getInt(context.getString(R.string.download_parallel_key), 2) ?: 2
 
     private fun maxConcurrentConnections(context: Context): Int =
         PreferenceManager.getDefaultSharedPreferences(context)
-            ?.getInt(context.getString(R.string.download_concurrent_key), 3) ?: 3
+            ?.getInt(context.getString(R.string.download_concurrent_key), 8) ?: 8
+
+    /** How much one download may keep in RAM while it waits for an earlier part to arrive */
+    private fun maxPendingBytes(context: Context): Long =
+        (Runtime.getRuntime().maxMemory() / 4 / maxConcurrentDownloads(context).coerceAtLeast(1))
+            .coerceIn(16L * 1024 * 1024, 64L * 1024 * 1024)
 
     private val _currentDownloads: MutableStateFlow<Set<Int>> = MutableStateFlow(emptySet())
     val currentDownloads: StateFlow<Set<Int>> = _currentDownloads
@@ -841,33 +846,57 @@ object VideoDownloadManager {
             val stopAt = endByte ?: Long.MAX_VALUE
             if (currentByte >= stopAt) return@withContext currentByte
 
-            val request = app.get(
+            val request = downloadApp.get(
                 url,
                 headers = headers + mapOf(
                     // range header is inclusive so [startByte, endByte-1] = [startByte, endByte)
                     // if nothing at end the server will continue until eof
-                    "Range" to "bytes=$startByte-" // ${endByte?.minus(1)?.toString() ?: "" }
+                    // asking for the exact range means the connection can be used for the next part
+                    "Range" to "bytes=$startByte-${endByte?.minus(1) ?: ""}"
                 ),
                 referer = referer,
-                verify = false
             )
             val requestStream = request.body.byteStream()
 
-            var read: Int
-
             try {
-                while (requestStream.read(buffer, 0, bufferSize).also { read = it } >= 0) {
-                    val start = currentByte
-                    currentByte += read.toLong()
+                when {
+                    // Never write an error page into the video
+                    !request.isSuccessful -> throw IOException("HTTP ${request.code}")
+                    // The server ignored the range and sent the file from the start, which would corrupt the file
+                    startByte > 0 && request.code != 206 -> throw IllegalStateException("Range ignored")
+                }
 
-                    // this stops overflow
-                    if (currentByte >= stopAt) {
-                        callback(LazyStreamDownloadResponse(buffer, start, stopAt))
-                        break
-                    } else {
+                var atEnd = false
+                while (!atEnd) {
+                    // Fill the buffer, as every callback has to wait for the file lock
+                    var filled = 0
+                    var failure: IOException? = null
+                    try {
+                        while (filled < bufferSize) {
+                            val wanted = minOf((bufferSize - filled).toLong(), stopAt - currentByte - filled).toInt()
+                            if (wanted <= 0) break
+                            val read = requestStream.read(buffer, filled, wanted)
+                            if (read < 0) {
+                                atEnd = true
+                                break
+                            }
+                            filled += read
+                        }
+                    } catch (e: IOException) {
+                        // Keep what already arrived, the retry continues after it
+                        failure = e
+                    }
+
+                    if (filled > 0) {
+                        val start = currentByte
+                        currentByte += filled
                         callback(LazyStreamDownloadResponse(buffer, start, currentByte))
                     }
+                    failure?.let { throw it }
+                    if (currentByte >= stopAt) break
                 }
+            } catch (e: IllegalStateException) {
+                throw e
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
@@ -882,27 +911,32 @@ object VideoDownloadManager {
         /** retries the resolve n times and returns true if successful */
         suspend fun resolveSafe(
             index: Int,
-            retries: Int = 3,
+            retries: Int = 5,
             buffer: ByteArray,
             callback: (suspend CoroutineScope.(LazyStreamDownloadResponse) -> Unit)
         ): Boolean {
             var start = chuckStartByte.getOrNull(index) ?: return false
             val end = chuckStartByte.getOrNull(index + 1)
 
-            for (i in 0 until retries) {
+            var failures = 0
+            while (failures < retries) {
                 try {
-                    // in case
+                    val before = start
                     start = resolve(start, end, buffer, callback)
-                    // no end defined, so we don't care exactly where it ended
-                    if (end == null) return true
+                    // the last part has no end, so the file size tells if all of it arrived
+                    val goal = end ?: totalLength ?: return true
                     // we have download more or exactly what we needed
-                    if (start >= end) return true
+                    if (start >= goal) return true
+                    // only give up if the server stops sending anything new
+                    if (start > before) failures = 0 else failures++
+                    delay(250L shl failures)
                 } catch (_: IllegalStateException) {
                     return false
                 } catch (_: CancellationException) {
                     return false
                 } catch (_: Throwable) {
-                    continue
+                    failures++
+                    delay(500L shl failures)
                 }
             }
             return false
@@ -915,10 +949,10 @@ object VideoDownloadManager {
         headers: Map<String, String>,
         referer: String,
         startByte: Long,
-        /** how many bytes every connection should be, by default it is 10 MiB */
-        chuckSize: Long = (1 shl 20) * 10,
+        /** how many bytes every connection should fetch at a time, by default it is 4 MiB */
+        chuckSize: Long = (1 shl 20) * 4,
         /** maximum bytes in the buffer that responds */
-        bufferSize: Int = DEFAULT_BUFFER_SIZE,
+        bufferSize: Int = 128 * 1024,
         /** how many bytes bytes it should require to use the parallel downloader instead,
          * if we download a very small file we don't want it parallel */
         maximumSmallSize: Long = chuckSize * 2
@@ -926,7 +960,7 @@ object VideoDownloadManager {
         // we don't want to make a separate connection for every 1kb
         require(chuckSize > 1000)
 
-        val headRequest = app.head(url = url, headers = headers, referer = referer, verify = false)
+        val headRequest = downloadApp.head(url = url, headers = headers, referer = referer)
         var contentLength = headRequest.size
         if (contentLength != null && contentLength <= 0) contentLength = null
 
@@ -942,7 +976,7 @@ object VideoDownloadManager {
                     Log.v(TAG, "Unknown Accept-Ranges tag: $range")
                 }
                 // as we don't poll the body this should be fine
-                val getRequest = app.get(
+                val getRequest = downloadApp.get(
                     url,
                     headers = headers + mapOf(
                         "Range" to "bytes=0-${
@@ -953,8 +987,7 @@ object VideoDownloadManager {
                             } ?: 1023L
                         }"
                     ),
-                    referer = referer,
-                    verify = false
+                    referer = referer
                 )
                 // if head request did not work then we can just look for the size here too
                 // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Range
@@ -973,7 +1006,9 @@ object VideoDownloadManager {
                 }
 
                 // supports range if status is partial content https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/206
-                getRequest.code == 206
+                val isPartial = getRequest.code == 206
+                getRequest.body.close()
+                isPartial
             }
         }
 
@@ -1126,6 +1161,7 @@ object VideoDownloadManager {
                 }
             }
 
+            val maxPending = maxPendingBytes(context)
             val jobs = (0 until parallelConnections).map {
                 launch(Dispatchers.IO) {
 
@@ -1169,7 +1205,7 @@ object VideoDownloadManager {
                                 } else {
                                     // otherwise append to queue, we need to clone the bytes as they will be overridden otherwise
                                     pendingData[response.startByte] =
-                                        response.copy(bytes = response.bytes.clone())
+                                        response.copy(bytes = response.bytes.copyOf(responseSize.toInt()))
                                 }
 
                                 while (true) {
@@ -1204,14 +1240,13 @@ object VideoDownloadManager {
                             ) return@launch
 
                             // Limit RAM usage by throttling if too much data is downloaded but not yet written to disk
-                            // 50MB limit
-                            if (metadata.bytesDownloaded - metadata.bytesWritten > 50_000_000) {
+                            if (metadata.bytesDownloaded - metadata.bytesWritten > maxPending) {
                                 isTooFarAhead = true
                             }
                         }
 
                         if (isTooFarAhead) {
-                            delay(500)
+                            delay(50)
                             continue
                         }
 
@@ -1377,6 +1412,7 @@ object VideoDownloadManager {
             // this keeps all jobs working at all times,
             // does several connections in parallel instead of a regular for loop to improve
             // download speed
+            val maxPending = maxPendingBytes(context)
             val jobs = (0 until parallelConnections).map {
                 launch(Dispatchers.IO) {
                     while (true) {
@@ -1389,14 +1425,13 @@ object VideoDownloadManager {
                             ) return@launch
 
                             // Limit RAM usage by throttling if too much data is downloaded but not yet written to disk
-                            // 50MB limit
-                            if (metadata.bytesDownloaded - metadata.bytesWritten > 50_000_000) {
+                            if (metadata.bytesDownloaded - metadata.bytesWritten > maxPending) {
                                 isTooFarAhead = true
                             }
                         }
 
                         if (isTooFarAhead) {
-                            delay(500)
+                            delay(50)
                             continue
                         }
 

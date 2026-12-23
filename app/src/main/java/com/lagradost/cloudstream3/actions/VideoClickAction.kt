@@ -25,6 +25,7 @@ import com.lagradost.cloudstream3.actions.temp.MpvRxPackage
 import com.lagradost.cloudstream3.actions.temp.MpvYTDLPackage
 import com.lagradost.cloudstream3.actions.temp.NextPlayerPackage
 import com.lagradost.cloudstream3.actions.temp.NovaPlayer
+import com.lagradost.cloudstream3.actions.temp.OneDmPackage
 import com.lagradost.cloudstream3.actions.temp.OnlyPlayer
 import com.lagradost.cloudstream3.actions.temp.PlayInBrowserAction
 import com.lagradost.cloudstream3.actions.temp.PlayMirrorAction
@@ -55,6 +56,7 @@ object VideoClickActionHolder {
         // Default
         PlayInBrowserAction,
         CopyClipboardAction,
+        OneDmPackage,
         ViewM3U8Action,
         PlayMirrorAction,
         // main support external apps

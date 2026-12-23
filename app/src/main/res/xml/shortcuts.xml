@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="search"
+        android:enabled="true"
+        android:icon="@drawable/search_icon"
+        android:shortcutShortLabel="@string/title_search">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.rootfox.tv"
+            android:targetClass="com.lagradost.cloudstream3.ui.account.AccountSelectActivity2"
+            android:data="rootfox:search" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="downloads"
+        android:enabled="true"
+        android:icon="@drawable/netflix_download"
+        android:shortcutShortLabel="@string/title_downloads">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.rootfox.tv"
+            android:targetClass="com.lagradost.cloudstream3.ui.account.AccountSelectActivity2"
+            android:data="rootfox:downloads" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="library"
+        android:enabled="true"
+        android:icon="@drawable/ic_baseline_collections_bookmark_24"
+        android:shortcutShortLabel="@string/library">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.rootfox.tv"
+            android:targetClass="com.lagradost.cloudstream3.ui.account.AccountSelectActivity2"
+            android:data="rootfox:library" />
+    </shortcut>
+</shortcuts>

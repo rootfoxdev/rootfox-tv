@@ -813,7 +813,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             toggleRandomButton =
                 settingsManager.getBoolean(
                     getString(R.string.random_button_key),
-                    false
+                    true
                 )
             binding.homeRandom.visibility = View.GONE
             binding.homeRandomButtonTv.visibility = View.GONE

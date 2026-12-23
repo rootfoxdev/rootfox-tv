@@ -35,7 +35,7 @@ class AppSettings internal constructor(
 }
 
 class PluginPreferences(preferences: PreferenceStore) {
-    val autoUpdate = preferences.getBoolean("auto_update_plugins", true)
+    val autoUpdate = preferences.getBoolean("auto_update_plugins", false)
     /** Not used anymore, as a user should never auto install all plugins in a repository */
     val autoDownload = preferences.getInt("auto_download_plugins_key2", 0)
 }
@@ -66,7 +66,7 @@ class UIPreferences(preferences: PreferenceStore) {
         "primary_color_key", "Normal"
     )
     val theme = preferences.getString(
-        "app_theme_key", "AmoledLight"
+        "app_theme_key", "Rootfox"
     )
     val layout = preferences.getInt(
         "app_layout_key", -1
@@ -124,7 +124,7 @@ class UIPreferences(preferences: PreferenceStore) {
     )
 
     val randomButtonEnabled = preferences.getBoolean(
-        "random_button_key", false
+        "random_button_key", true
     )
 
     val confirmExit = preferences.getInt(
@@ -212,8 +212,11 @@ class PlayerPreferences(preferences: PreferenceStore) {
 class GeneralPreferences(preferences: PreferenceStore) {
     val locale = preferences.getString("app_locale", "")
     val bananas = preferences.getInt("benene_count", 0)
-    val parallelDownloads = preferences.getInt("download_parallel_key", 3)
-    val concurrentConnections = preferences.getInt("download_concurrent_key", 3)
+    val parallelDownloads = preferences.getInt("download_parallel_key", 2)
+    val concurrentConnections = preferences.getInt("download_concurrent_key", 8)
+    /** 0 = built-in, 1 = 1DM, 2 = ask every time */
+    val downloadHandler = preferences.getInt("rootfox_download_handler", 0)
+    val downloadWifiOnly = preferences.getBoolean("rootfox_wifi_only", false)
     val batterOptimization = preferences.getBoolean("battery_optimisation_key", false)
 
     /** Please note that it used R.array.dns_pref before, this was a bug and caused this setting to be language sensitive **/

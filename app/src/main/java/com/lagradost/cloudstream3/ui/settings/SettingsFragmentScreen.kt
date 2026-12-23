@@ -114,6 +114,16 @@ object SettingsFragmentScreen : Screen {
 
     val screens = persistentListOf(
         SettingsNavigation(
+            title = R.string.app_name,
+            navigation = R.id.action_navigation_global_to_navigation_settings_rootfox,
+            screen = SettingsRootfoxScreen,
+            icon = R.drawable.ic_cloudstream_monochrome_big,
+            subtitle = persistentListOf(
+                R.string.fox_turbo,
+                R.string.fox_shield,
+            )
+        ),
+        SettingsNavigation(
             title = R.string.category_general,
             navigation = R.id.action_navigation_global_to_navigation_settings_general,
             screen = SettingsGeneralScreen,

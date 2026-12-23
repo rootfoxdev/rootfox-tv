@@ -98,6 +98,16 @@ internal fun darkScheme() = CloudStreamColorScheme(
 )
 
 
+internal fun rootfoxScheme() = darkScheme().copy(
+    background = CloudStreamPalette.FoxBlackBg,
+    surfaceVariant = CloudStreamPalette.FoxPrimaryGrayBg,
+    surface = CloudStreamPalette.FoxIconGrayBg,
+    surfaceContainer = CloudStreamPalette.FoxBoxItemBg,
+    onBackground = CloudStreamPalette.FoxText,
+    onSurfaceVariant = CloudStreamPalette.FoxGrayText,
+    icon = CloudStreamPalette.FoxGrayText,
+)
+
 internal fun amoledScheme() = darkScheme().copy(
     background = CloudStreamPalette.AmoledBlack,
     surface = CloudStreamPalette.AmoledBlack,
