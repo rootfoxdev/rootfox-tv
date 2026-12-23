@@ -12,7 +12,7 @@ The app comes with no plugins, no sources and no content. Plugins are third-part
 
 **Fox Shield**
 - Removed permissions: all-files access, installing apps, silent updates, listing your installed apps. The build fails if a library brings one back.
-- Plain HTTP is blocked, apart from the app talking to itself for torrent streaming.
+- Plain HTTP is blocked, apart from the app talking to itself for torrent streaming, and Live TV if you allow it there.
 - Downloads check TLS certificates.
 - A link or web page can't add a plugin repository without a confirmation that shows the address.
 - Plugins don't update themselves unless you turn that on.
@@ -24,6 +24,13 @@ The app comes with no plugins, no sources and no content. Plugins are third-part
 - Dropped connections carry on from the last byte. Error pages and wrong ranges are never written into the file.
 - Optional Wi-Fi only mode.
 - Optional hand-off to 1DM, with referer, user agent and headers.
+
+**Live TV**
+- Add your own M3U playlist, from a link or a file. The app has no channels of its own.
+- Groups, search, favourites, last watched, and a now and next guide from XMLTV.
+- Channel up and down on a remote.
+- Many IPTV services only have plain HTTP. The app asks first, and then uses a separate client, so plugins stay blocked.
+- Playlist links often hold a password, so they stay out of the backup files.
 
 ## Signing
 

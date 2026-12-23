@@ -882,6 +882,7 @@
     <string name="live_all">All</string>
     <string name="live_favourites">Favourites</string>
     <string name="live_recent">Recent</string>
+    <string name="live_next_channel">Next channel</string>
     <string name="live_next">Next: %s</string>
     <string name="live_refresh">Refresh</string>
     <string name="live_add_favourite">Add to favourites</string>

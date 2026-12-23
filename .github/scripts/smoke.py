@@ -117,11 +117,23 @@ tap("Test Three", wait=12); shot("10l_live_broken"); alive("broken channel"); ke
 if "tv" in sys.argv[1]:
     # Only with the remote: side bar, Live TV, first channel
     tap("Home", wait=3)
-    for _ in range(4): key(21, .5)
-    for _ in range(6): key(19, .5)
-    shot("11a_remote_rail"); key(20); key(20); key(23, 4); shot("11b_remote_live")
-    key(22, 1); shot("11c_remote_right"); key(20, 1); shot("11d_remote_down"); key(20, 1); shot("11e_remote_down2")
-    mark = len(served.read_text()); key(23, 8); shot("11f_remote_play"); print("remote:", served.read_text()[mark:][:300])
+    def focused():
+        # The labels of the focused element and of everything in it
+        for n in nodes():
+            if n.get("focused") == "true":
+                return " ".join(filter(None, (m.get("text") or m.get("content-desc") for m in n.iter("node")))) + " " + n.get("resource-id", "")
+        return ""
+    def press_until(code, what, tries):
+        for _ in range(tries):
+            at = focused(); print("focus:", at)
+            if what in at: return True
+            key(code, 1)
+        return what in focused()
+    press_until(21, "navigation_home", 4)
+    need("remote can't reach the tab", press_until(20, "navigation_live_tv", 8)); key(23, 4); shot("11b_remote_live")
+    key(22, 1); shot("11c_remote_right")
+    need("remote can't reach a channel", press_until(20, "Test One", 6)); shot("11d_remote_channel")
+    mark = len(served.read_text()); key(23, 0); need("remote can't play", wait_served(".ts", 2, mark)); time.sleep(4); shot("11e_remote_play")
     key(4, 3)
 
 adb("shell", "input", "keyevent", "3"); time.sleep(2); shot("09_launcher")

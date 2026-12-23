@@ -1776,6 +1776,7 @@ class GeneratorPlayer : FullScreenPlayer() {
             val hasNext = viewModel.hasNextEpisode() == true
             if (isLayout(PHONE)) {
                 playerBinding?.playerSkipEpisode?.isVisible = hasNext
+                playerBinding?.playerSkipEpisode?.setText(R.string.live_next_channel)
             } else {
                 playerBinding?.playerGoForward?.isVisible = hasNext
                 playerBinding?.playerGoForwardRoot?.isVisible = hasNext
