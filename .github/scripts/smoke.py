@@ -1,9 +1,10 @@
 """Starts the app on an emulator, walks through the main screens and saves a screenshot of each."""
-import re, subprocess, sys, time, pathlib
+import os, re, subprocess, sys, time, pathlib
 import xml.etree.ElementTree as ET
 
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-PKG = "dev.rootfox.tv"
+PKG = os.environ.get("PKG", "dev.rootfox.tv")
+TAPS = os.environ.get("TAPS") == "1"
 START = f"{PKG}/com.lagradost.cloudstream3.ui.account.AccountSelectActivity2"
 
 def adb(*args, binary=False):
@@ -45,7 +46,8 @@ for i in range(8):
     shot(f"02_setup_{i}"); alive("setup")
 time.sleep(2); shot("03_home")
 for name in ("search", "downloads", "library"):
-    adb("shell", "am", "start", "-n", START, "-a", "android.intent.action.VIEW", "-d", f"rootfox:{name}")
+    if TAPS: tap(name.capitalize())
+    else: adb("shell", "am", "start", "-n", START, "-a", "android.intent.action.VIEW", "-d", f"rootfox:{name}")
     time.sleep(5); shot(f"04_{name}"); alive(name)
 if tap("Settings"):
     shot("05_settings"); alive("settings")
