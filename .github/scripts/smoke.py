@@ -41,6 +41,8 @@ adb("logcat", "-c")
 adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
 print(adb("shell", "am", "start", "-W", "-n", START))
 time.sleep(12); shot("01_first_start"); alive("start")
+if not tap("Close"): sys.exit("no welcome screen")
+shot("01b_after_close"); alive("close")
 for i in range(8):
     if not tap("Next", "Done", "Skip setup", "Dismiss"): break
     shot(f"02_setup_{i}"); alive("setup")

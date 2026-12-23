@@ -632,6 +632,38 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         }*/
     }
 
+    /** With no source picked there is nothing to load, so say that instead of loading forever */
+    private fun showPickSource(binding: FragmentHomeBinding) {
+        if (homeViewModel.apiName.value != noneApi.name) return
+        val ctx = context ?: return
+        val hasSources = ctx.filterProviderByPreferredMedia().isNotEmpty()
+        binding.apply {
+            homeApiFab.setText(if (hasSources) R.string.fox_pick_source else R.string.fox_add_source)
+
+            // Continue watching and bookmarks work without a source, so leave those on screen
+            val hasStoredRows = homeViewModel.resumeWatching.value?.isNotEmpty() == true ||
+                    homeViewModel.bookmarks.value?.second?.isNotEmpty() == true
+            homeLoadingShimmer.stopShimmer()
+            homeLoading.isVisible = false
+            homeLoadingError.isVisible = !hasStoredRows
+            homeMasterRecycler.isInvisible = !hasStoredRows
+            homeReloadConnectionOpenInBrowser.isGone = true
+            homeReloadConnectionGoToDownloads.isGone = true
+            homeReloadConnectionerror.setText(
+                if (hasSources) R.string.fox_pick_source else R.string.fox_add_source
+            )
+            homeReloadConnectionerror.setIconResource(R.drawable.extension_24px)
+            resultErrorText.setText(
+                if (hasSources) R.string.fox_pick_source_des else R.string.fox_add_source_des
+            )
+            val listener = if (hasSources) apiChangeClickListener else View.OnClickListener {
+                activity.navigate(R.id.navigation_settings_extensions)
+            }
+            homeReloadConnectionerror.setOnClickListener(listener)
+            homeApiFab.setOnClickListener(listener)
+        }
+    }
+
     private var currentApiName: String? = null
     private var toggleRandomButton = false
 
@@ -824,10 +856,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             val displayApiName = context?.getDisplayName(apiName) ?: apiName
             binding.apply {
                 homeApiFab.text = displayApiName
+                homeApiFab.setOnClickListener(apiChangeClickListener)
                 homeChangeApi.text = displayApiName
                 homePreviewReloadProvider.isGone = (apiName == noneApi.name)
                 homePreviewSearchButton.isGone = (apiName == noneApi.name)
             }
+            showPickSource(binding)
         }
 
         observe(homeViewModel.page) { data ->
@@ -877,6 +911,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     //Open browser directly, without a menu.
                     is Resource.Failure -> {
                         homeLoadingShimmer.stopShimmer()
+                        homeReloadConnectionerror.setText(R.string.reload_error)
+                        homeReloadConnectionerror.setIconResource(R.drawable.ic_baseline_autorenew_24)
                         homeReloadConnectionerror.setOnClickListener(apiChangeClickListener)
                         homeReloadConnectionOpenInBrowser.setOnClickListener {
                             val currentApi = currentApiName?.let { getApiFromNameNull(it) }
@@ -931,6 +967,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     }
                 }
             }
+            showPickSource(binding)
         }
 
         observeNullable(homeViewModel.popup) { item ->
@@ -954,6 +991,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 bottomSheetDialog = null
             }, deleteCallback = delete)
         }
+
+        // These rows can arrive after the page
+        observe(homeViewModel.resumeWatching) { showPickSource(binding) }
+        observe(homeViewModel.bookmarks) { showPickSource(binding) }
 
         homeViewModel.reloadStored()
         homeViewModel.loadAndCancel(DataStoreHelper.currentHomePage, false)

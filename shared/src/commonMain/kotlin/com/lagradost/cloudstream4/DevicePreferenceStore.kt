@@ -216,6 +216,9 @@ class GeneralPreferences(preferences: PreferenceStore) {
     val concurrentConnections = preferences.getInt("download_concurrent_key", 8)
     /** 0 = built-in, 1 = 1DM, 2 = ask every time */
     val downloadHandler = preferences.getInt("rootfox_download_handler", 0)
+    /** The welcome screen comes back once per version, unless it is turned off */
+    val welcomeEnabled = preferences.getBoolean("rootfox_welcome", true)
+    val welcomeSeenVersion = preferences.getString("rootfox_welcome_seen", "")
     val downloadWifiOnly = preferences.getBoolean("rootfox_wifi_only", false)
     val batterOptimization = preferences.getBoolean("battery_optimisation_key", false)
 

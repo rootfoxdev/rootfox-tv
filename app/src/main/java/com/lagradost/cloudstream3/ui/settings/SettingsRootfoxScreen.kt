@@ -67,6 +67,12 @@ object SettingsRootfoxScreen : SearchableSettings {
             Preference.PreferenceGroup(
                 title = stringResource(R.string.fox_about),
                 preferenceItems = persistentListOf(
+                    Preference.PreferenceItem.SwitchPreference(
+                        title = stringResource(R.string.fox_welcome_setting),
+                        subtitle = stringResource(R.string.fox_welcome_setting_des),
+                        icon = painterResource(R.drawable.notifications_active_24px),
+                        preference = settings.general.welcomeEnabled,
+                    ),
                     Preference.PreferenceItem.TextPreference(
                         title = stringResource(R.string.app_name) + " " + BuildConfig.VERSION_NAME,
                         subtitle = "https://github.com/rootfoxdev/rootfox-tv",

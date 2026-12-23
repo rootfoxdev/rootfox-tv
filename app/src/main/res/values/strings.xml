@@ -850,6 +850,18 @@
     <string name="fox_shield_info">Rootfox TV cannot read all your files, install apps or list the apps you have. It has no ads or tracking of its own. Plain HTTP is blocked and links cannot add a plugin repository without asking you. Plugins are still other people\'s code, so only add ones you trust.</string>
     <string name="fox_repo_confirm_title">Add plugin repository?</string>
     <string name="fox_repo_confirm_message">%1$s\n%2$s\n\nPlugins from this repository run inside Rootfox TV. Only add it if you trust the source.</string>
+    <string name="fox_welcome_tagline">Tested, not trusted.</string>
+    <string name="fox_welcome_built_by">Built by Lovepreet Sandhu</string>
+    <string name="fox_whats_new">What\'s new in %s</string>
+    <string name="fox_whats_new_text">• This welcome screen\n• Home tells you when no source is picked</string>
+    <string name="fox_welcome_never">Don\'t show again</string>
+    <string name="fox_close">Close</string>
+    <string name="fox_welcome_setting">Welcome screen</string>
+    <string name="fox_welcome_setting_des">Shows once after each update</string>
+    <string name="fox_pick_source">Pick a source</string>
+    <string name="fox_pick_source_des">Home shows one source at a time. Pick which one to start with.</string>
+    <string name="fox_add_source">Add a source</string>
+    <string name="fox_add_source_des">There are no sources yet. Add a plugin repository in Extensions to get started.</string>
     <string name="fox_about">About</string>
     <string name="fox_credit">Built on CloudStream %s (GPL-3.0)</string>
 </resources>

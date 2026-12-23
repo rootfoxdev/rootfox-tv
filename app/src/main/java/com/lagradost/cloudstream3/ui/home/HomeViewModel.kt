@@ -329,6 +329,7 @@ class HomeViewModel : ViewModel() {
         if (repo?.hasMainPage != true) {
             _page.postValue(Resource.Success(emptyMap()))
             _preview.postValue(Resource.Failure(false, "No homepage"))
+            isCurrentlyLoadingName = null
             return@ioSafe
         }
 
