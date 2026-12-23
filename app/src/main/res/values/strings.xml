@@ -853,7 +853,7 @@
     <string name="fox_welcome_tagline">Tested, not trusted.</string>
     <string name="fox_welcome_built_by">Built by Lovepreet Sandhu</string>
     <string name="fox_whats_new">What\'s new in %s</string>
-    <string name="fox_whats_new_text">• This welcome screen\n• Home tells you when no source is picked</string>
+    <string name="fox_whats_new_text">• This welcome screen\n• Home tells you when no source is picked\n• Downloads no longer wait 15 seconds before they start</string>
     <string name="fox_welcome_never">Don\'t show again</string>
     <string name="fox_close">Close</string>
     <string name="fox_welcome_setting">Welcome screen</string>

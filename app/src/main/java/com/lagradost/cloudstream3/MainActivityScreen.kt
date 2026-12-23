@@ -82,8 +82,8 @@ object MainActivityScreen : Screen {
 
     @Composable
     override fun Content() {
-        GithubView()
-        WelcomeDialog()
+        // One at a time, the update prompt would cover the welcome screen
+        if (!WelcomeDialog()) GithubView()
     }
 
     @Composable

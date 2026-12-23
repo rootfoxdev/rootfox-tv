@@ -48,9 +48,10 @@ import com.lagradost.cloudstream4.compose.WhiteButton
 import com.lagradost.cloudstream4.compose.focusOutline
 import com.lagradost.cloudstream4.rememberAppSettings
 
-/** Who made this and what changed. Shown once per version, and can be turned off for good. */
+/** Who made this and what changed. Shown once per version, and can be turned off for good.
+ * @return true while it is on screen */
 @Composable
-fun WelcomeDialog() {
+fun WelcomeDialog(): Boolean {
     val settings = rememberAppSettings()
     var visible by rememberSaveable {
         mutableStateOf(
@@ -58,7 +59,7 @@ fun WelcomeDialog() {
                     settings.general.welcomeSeenVersion.get() != BuildConfig.VERSION_NAME
         )
     }
-    if (!visible) return
+    if (!visible) return false
 
     var neverAgain by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
@@ -86,7 +87,7 @@ fun WelcomeDialog() {
                 Image(
                     painter = painterResource(R.drawable.ic_launcher_foreground),
                     contentDescription = null,
-                    modifier = Modifier.size(150.dp)
+                    modifier = Modifier.size(110.dp)
                 )
                 Text(
                     text = stringResource(R.string.app_name),
@@ -166,6 +167,7 @@ fun WelcomeDialog() {
             )
         }
     )
+    return true
 }
 
 private fun Context.open(address: String) {

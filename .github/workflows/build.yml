@@ -48,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="1.0.${{ github.run_number }}"
-          { git log -1 --pretty=%B; echo; echo '```'; cat SHA256.txt; echo '```'; } > notes.md
+          { git log -1 --pretty=%B; echo; echo "SHA-256: $(cut -d' ' -f1 SHA256.txt)"; } > notes.md
           gh release create "v$version" "Rootfox-TV-$version.apk" --target "$GITHUB_SHA" --title "Rootfox TV $version" --notes-file notes.md
       - if: always()
         run: rm -f "$RUNNER_TEMP/rootfox.keystore"

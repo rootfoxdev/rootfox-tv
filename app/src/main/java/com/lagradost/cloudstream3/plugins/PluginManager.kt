@@ -474,6 +474,20 @@ object PluginManager {
     }
 
     /**
+     * Loads the installed plugins without looking for updates, and tells the rest of the app that they are ready.
+     * Home and the download queue both wait for this.
+     */
+    @InternalAPI
+    suspend fun loadOnlinePluginsWithoutUpdating(context: Context) {
+        try {
+            ___DO_NOT_CALL_FROM_A_PLUGIN_loadAllOnlinePlugins(context)
+        } finally {
+            loadedOnlinePlugins = true
+            afterPluginsLoadedEvent.invoke(false)
+        }
+    }
+
+    /**
      * Reloads all local plugins and forces a page update, used for hot reloading with deployWithAdb
      *
      * DO NOT USE THIS IN A PLUGIN! It may case an infinite recursive loop lagging or crashing everyone's devices.

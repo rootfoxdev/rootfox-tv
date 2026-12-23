@@ -2,6 +2,7 @@ package com.lagradost.cloudstream3.ui.home
 
 import android.os.Build
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -149,6 +150,16 @@ class HomeViewModel : ViewModel() {
     private val previewResponsesAdded = mutableSetOf<String>()
 
     val resumeWatching: LiveData<List<SearchResponse>> = _resumeWatching
+
+    /** If Home has rows that do not need a source: continue watching and bookmarks */
+    val hasStoredRows: LiveData<Boolean> = MediatorLiveData<Boolean>().apply {
+        fun update() {
+            value = _resumeWatching.value?.isNotEmpty() == true ||
+                    _bookmarks.value?.second?.isNotEmpty() == true
+        }
+        addSource(_resumeWatching) { update() }
+        addSource(_bookmarks) { update() }
+    }
     val preview: LiveData<Resource<Pair<Boolean, List<LoadResponse>>>> = _preview
 
     private fun loadResumeWatching() = viewModelScope.launchSafe {

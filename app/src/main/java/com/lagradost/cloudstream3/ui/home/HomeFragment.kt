@@ -641,8 +641,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             homeApiFab.setText(if (hasSources) R.string.fox_pick_source else R.string.fox_add_source)
 
             // Continue watching and bookmarks work without a source, so leave those on screen
-            val hasStoredRows = homeViewModel.resumeWatching.value?.isNotEmpty() == true ||
-                    homeViewModel.bookmarks.value?.second?.isNotEmpty() == true
+            val hasStoredRows = homeViewModel.hasStoredRows.value == true
             homeLoadingShimmer.stopShimmer()
             homeLoading.isVisible = false
             homeLoadingError.isVisible = !hasStoredRows
@@ -993,8 +992,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         }
 
         // These rows can arrive after the page
-        observe(homeViewModel.resumeWatching) { showPickSource(binding) }
-        observe(homeViewModel.bookmarks) { showPickSource(binding) }
+        observe(homeViewModel.hasStoredRows) { showPickSource(binding) }
 
         homeViewModel.reloadStored()
         homeViewModel.loadAndCancel(DataStoreHelper.currentHomePage, false)
