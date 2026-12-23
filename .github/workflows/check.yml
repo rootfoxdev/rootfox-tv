@@ -43,21 +43,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # lavapipe, because the default renderer freezes the emulator now and then, also with upstream CloudStream
         include:
           - { name: phone, target: default, arch: x86_64, profile: pixel_6, api: 34, gpu: lavapipe }
           - { name: tv, target: android-tv, arch: x86, profile: tv_1080p, api: 34, gpu: lavapipe }
-          - { name: phone_b, target: default, arch: x86_64, profile: pixel_6, api: 34, gpu: lavapipe }
-          - { name: tv_b, target: android-tv, arch: x86, profile: tv_1080p, api: 34, gpu: lavapipe }
-          - { name: upstream, target: default, arch: x86_64, profile: pixel_6, api: 34, gpu: swiftshader_indirect, taps: 1, pkg: com.lagradost.cloudstream3.prerelease }
-          - { name: upstream_b, target: default, arch: x86_64, profile: pixel_6, api: 34, gpu: swiftshader_indirect, taps: 1, pkg: com.lagradost.cloudstream3.prerelease }
-          - { name: upstream_c, target: default, arch: x86_64, profile: pixel_6, api: 34, gpu: swiftshader_indirect, taps: 1, pkg: com.lagradost.cloudstream3.prerelease }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/download-artifact@v7
         with: { name: apk, path: apk }
-      - if: startsWith(matrix.name, 'upstream')
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: rm apk/*.apk && gh release download pre-release -R recloudstream/cloudstream -p '*.apk' -D apk
       - if: matrix.name == 'phone'
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with: { distribution: temurin, java-version: 17 }
